@@ -70,6 +70,57 @@
   ]
 }
 </script>
+<style>
+  .founder-cred .founder-conversation {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 1rem;
+    padding-top: clamp(1.25rem, 3vw, 1.75rem);
+    border-top: 1px solid rgba(255, 255, 255, .2);
+    color: #e0e8e3;
+  }
+  .founder-conversation .founder-conversation-icon {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid rgba(185, 217, 159, .32);
+    border-radius: 50%;
+    color: var(--sage);
+    background: var(--deep2);
+  }
+  .founder-conversation .founder-conversation-label {
+    margin: 0 0 .45rem;
+    color: var(--sage);
+    font-size: .75rem;
+    font-weight: 750;
+    letter-spacing: .14em;
+  }
+  .founder-conversation h3 {
+    margin: 0 0 .35rem;
+    color: #fff;
+    font: 500 clamp(1.6rem, 3vw, 2.35rem)/1.12 Georgia, "Times New Roman", serif;
+  }
+  .founder-conversation .founder-conversation-subtitle { margin: 0; line-height: 1.45; }
+  .founder-conversation .founder-conversation-credit { margin: .5rem 0 .35rem; font-size: .875rem; line-height: 1.45; }
+  .founder-conversation a {
+    display: inline-block;
+    padding: .55rem 0;
+    color: var(--sage);
+    font-size: .95rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+  .founder-conversation a:hover { color: #fff; }
+  .founder-conversation a:focus-visible { outline: 2px solid var(--sage); outline-offset: 4px; }
+  @media (max-width: 480px) {
+    .founder-cred .founder-conversation { gap: .75rem; }
+    .founder-conversation .founder-conversation-icon { width: 2.25rem; height: 2.25rem; }
+  }
+</style>
 </head><body><header class="site-header"><div class="wrap nav">
 <a class="brand" href="/"><img src="assets/images/apprendii-logo-white.png" alt="Apprendii logo"><span>Apprendii</span></a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">Menu</button>
@@ -81,5 +132,21 @@
 <a class="card reveal" href="/workflow-design-studio"><div class="icon">⌘</div><h3>Workflow Design Studio</h3><p>Map how work moves across people, teams and tools. Find ways to simplify handoffs, clarify decisions and make better use of technology.</p><span class="arrow">Explore the studio →</span></a>
 <a class="card reveal" href="/learning-experience-studio"><div class="icon">◇</div><h3>Learning Experience Studio</h3><p>Design and develop practical learning, from custom e-learning and simulations to workshops, blended programs and resources people can use on the job.</p><span class="arrow">Explore the studio →</span></a>
 </div></div></section>
-<section class="section compact"><div class="wrap"><div class="cred founder-cred reveal"><div class="founder-copy"><h2>Meet Hector Martinez</h2><p>Apprendii’s founder brings more than 25 years of experience in organizational learning, leadership development and improving how teams work. His professional background includes designing learning for distributed workforces, developing managers and helping teams apply new tools in their day-to-day work.</p></div><div class="companies"><p>Professional experience includes</p>SIRIUSXM<br>NEW YORK LIFE<br>APPNEXUS<br>NEW YORK INSTITUTE OF TECHNOLOGY</div></div></div></section>
+<section class="section compact"><div class="wrap"><div class="cred founder-cred reveal"><div class="founder-copy"><h2>Meet Hector Martinez</h2><p>Apprendii’s founder brings more than 25 years of experience in organizational learning, leadership development and improving how teams work. His professional background includes designing learning for distributed workforces, developing managers and helping teams apply new tools in their day-to-day work.</p></div><div class="companies"><p>Professional experience includes</p>SIRIUSXM<br>NEW YORK LIFE<br>APPNEXUS<br>NEW YORK INSTITUTE OF TECHNOLOGY</div>
+  <div class="founder-conversation">
+    <span class="founder-conversation-icon" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+        <rect x="9" y="3" width="6" height="12" rx="3"/>
+        <path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3m-3 0h6"/>
+      </svg>
+    </span>
+    <div>
+      <p class="founder-conversation-label">FEATURED CONVERSATION</p>
+      <h3>Diagnose Before You Generate</h3>
+      <p class="founder-conversation-subtitle">Needs Assessment in the Age of AI</p>
+      <p class="founder-conversation-credit">Learning Leader Spotlight · TrainingPros</p>
+      <a href="https://www.learningleaderspotlight.com/episodes/hector-martinez">Listen to the conversation <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</div></div></section>
 <section class="section compact"><div class="wrap"><div class="contact-box reveal"><div><h3>Let’s talk about the work you have in mind.</h3><p>Whether you’re exploring an improvement in your organization or looking for a partner on a client project, we’d welcome a conversation.</p></div><div class="actions"><a class="btn primary" href="/contact">Contact Apprendii</a><a class="btn" href="/consulting#partners">Working with partners</a></div></div></div></section></main><footer><div class="wrap footer-grid"><div>Apprendii | Organizational effectiveness consulting</div><div>© 2026 Apprendii</div><div class="footer-links"><a href="https://www.linkedin.com/in/hectorm/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:hector.martinez@gmail.com">Email</a></div></div></footer><script src="assets/js/site.js"></script></body></html>
