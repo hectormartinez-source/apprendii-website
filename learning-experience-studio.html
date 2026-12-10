@@ -43,6 +43,139 @@
   ]
 }
 </script>
+<style>
+.les-outcomes {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: clamp(3.5rem, 8vw, 7.25rem) 0;
+  color: var(--cream);
+  background: radial-gradient(ellipse at 85% 28%, #124c3c, transparent 65%),
+              linear-gradient(140deg, var(--deep), #041e18);
+}
+.les-outcomes::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -30% -20% -35% 29%;
+  pointer-events: none;
+  opacity: .58;
+  background: repeating-radial-gradient(ellipse at 69% 56%,
+    transparent 0 22px, rgba(185, 217, 159, .24) 23px, transparent 24px 39px);
+  mask-image: linear-gradient(90deg, transparent, #000 48%);
+  transform: rotate(-14deg);
+}
+.les-outcomes[data-enhanced]::before {
+  animation: les-outcomes-drift 19s ease-in-out infinite alternate paused;
+}
+.les-outcomes[data-rotating]::before { animation-play-state: running; }
+@keyframes les-outcomes-drift {
+  to { transform: translate3d(-2.8%, 2%, 0) rotate(-8deg); }
+}
+.les-outcomes .les-label {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  margin: 0 0 .85rem;
+  color: var(--sage);
+  font-size: .76rem;
+  font-weight: 750;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.les-outcomes .les-label::before {
+  content: "";
+  width: 2.25rem;
+  height: 1px;
+  background: currentColor;
+}
+.les-outcomes .les-intro {
+  margin: 0;
+  color: #e1e9e1;
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+}
+.les-outcomes .les-lines {
+  max-width: 19em;
+  margin: 2rem 0;
+  padding-inline-start: 1.3em;
+  font: 400 clamp(1.4rem, 3vw, 2.5rem)/1.24 Georgia, serif;
+}
+.les-outcomes .les-line + .les-line { margin-top: .55em; }
+.les-outcomes .les-line span { color: var(--sage); }
+.les-outcomes[data-enhanced] .les-lines {
+  display: grid;
+  align-items: center;
+  max-width: 13em;
+  margin: clamp(1.6rem, 4vw, 3rem) 0;
+  padding: 0;
+  font-size: clamp(2.15rem, 6.4vw, 5.6rem);
+  line-height: 1.06;
+  letter-spacing: -.042em;
+  overflow-wrap: anywhere;
+  list-style: none;
+}
+.les-outcomes[data-enhanced] .les-line {
+  grid-area: 1 / 1;
+  margin: 0;
+  opacity: 0;
+  transform: translateY(.2em);
+  transition: opacity 380ms ease, transform 500ms ease;
+}
+.les-outcomes[data-enhanced] .les-line[data-current] {
+  opacity: 1;
+  transform: none;
+}
+.les-outcomes .les-controls[hidden] { display: none; }
+.les-outcomes .les-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .85rem 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(225, 233, 225, .25);
+}
+.les-outcomes .les-progress,
+.les-outcomes .les-buttons { display: flex; align-items: center; gap: .65rem; }
+.les-outcomes .les-progress {
+  color: #e1e9e1;
+  font-size: .82rem;
+  font-variant-numeric: tabular-nums;
+}
+.les-outcomes .les-ticks { display: flex; gap: 4px; }
+.les-outcomes .les-ticks span {
+  width: clamp(.48rem, 1.6vw, 1.1rem);
+  height: 2px;
+  background: rgba(225, 233, 225, .38);
+}
+.les-outcomes .les-ticks [data-current] { background: var(--sage); }
+.les-outcomes button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 .8rem;
+  border: 1px solid rgba(225, 233, 225, .46);
+  border-radius: 99px;
+  color: var(--cream);
+  background: #092c23;
+  cursor: pointer;
+  font: inherit;
+  font-size: .88rem;
+}
+.les-outcomes button:hover { background: #174b3b; }
+.les-outcomes button:focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; }
+.les-outcomes .les-play { min-width: 5rem; }
+.les-outcomes .les-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .les-outcomes::before { animation: none !important; }
+  .les-outcomes[data-enhanced] .les-line { transform: none; transition: none; }
+}
+</style>
 </head><body><header class="site-header"><div class="wrap nav">
 <a class="brand" href="/"><img src="assets/images/apprendii-logo-white.png" alt="Apprendii logo"><span>Apprendii</span></a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">Menu</button>
@@ -51,6 +184,121 @@
 <section class="detail-section"><div class="wrap detail-grid"><h2>What we can help you build</h2><div><p><strong>Learning strategy and curriculum</strong><br>Diagnose performance needs, define learning priorities and design curricula, onboarding programs and blended learning paths.</p><p><strong>Custom learning and practice</strong><br>Develop e-learning, interactive simulations, facilitator guides, virtual and classroom training, and leadership and management development programs.</p><p><strong>Tools for applying learning</strong><br>Create instructional videos, assessments, job aids and other resources people can use on the job.</p><p><strong>Digital conversion and rollout</strong><br>Adapt existing training for self-paced or blended delivery, adapt materials for distributed and global audiences, and develop learning for your existing learning management system.</p></div></div></section>
 <section class="detail-section alt"><div class="wrap detail-grid"><h2>Who we work with</h2><div><p><strong>Organizations and internal learning teams</strong><br>Looking to develop new learning programs, improve existing training or bring additional expertise to their teams.</p><p><strong>Training and learning providers</strong><br>Looking for an experienced partner to design and develop learning experiences for their clients.</p><p><strong>Consulting and technology partners</strong><br>Looking to complement their services with learning development, workforce enablement and practical performance support.</p></div></div></section>
 <section class="detail-section alt"><div class="wrap"><div class="kicker">How We Work</div><h2 class="section-title">We can support your entire learning project or contribute at a specific stage, working alongside your existing team.</h2><div class="process"><div class="step reveal"><b>01</b><h3>Discovery</h3><p>Understand your goals, what people need to accomplish and the resources already available.</p></div><div class="step reveal"><b>02</b><h3>Design</h3><p>Choose the right learning approach, activities and materials to help people succeed.</p></div><div class="step reveal"><b>03</b><h3>Development</h3><p>Build and refine learning materials in collaboration with your team and subject matter experts.</p></div><div class="step reveal"><b>04</b><h3>Delivery and Improvement</h3><p>Prepare materials for delivery, support implementation and identify opportunities for improvement.</p></div></div></div></section>
-<section class="detail-section"><div class="wrap"><div class="kicker">Typical Outcomes</div><div class="outcomes"><div class="outcome reveal">Stronger workforce capability.</div><div class="outcome reveal">Faster employee readiness.</div><div class="outcome reveal">Better manager support and reinforcement of learning.</div><div class="outcome reveal">Closer alignment between learning and business goals.</div><div class="outcome reveal">More engaging and practical learning experiences.</div><div class="outcome reveal">Sustainable improvements in workplace performance.</div></div></div></section>
+<section class="les-outcomes" data-les-outcomes aria-labelledby="les-outcomes-title">
+  <div class="wrap">
+    <h2 class="les-label" id="les-outcomes-title">Typical Outcomes</h2>
+    <p class="les-intro">What better learning can make possible.</p>
+    <ol class="les-lines" role="list" id="les-outcome-list">
+      <li class="les-line">Stronger <span>workforce capability.</span></li>
+      <li class="les-line">Faster <span>employee readiness.</span></li>
+      <li class="les-line">Better <span>manager support</span> and reinforcement of learning.</li>
+      <li class="les-line">Closer alignment between learning and <span>business goals.</span></li>
+      <li class="les-line">More engaging and <span>practical learning</span> experiences.</li>
+      <li class="les-line">Sustainable improvements in <span>workplace performance.</span></li>
+    </ol>
+    <div class="les-controls" role="group" aria-label="Outcome controls" hidden>
+      <div class="les-progress" aria-hidden="true">
+        <span class="les-count">1 / 6</span>
+        <span class="les-ticks"><span></span><span></span><span></span><span></span><span></span><span></span></span>
+      </div>
+      <div class="les-buttons">
+        <button class="les-prev" type="button" aria-label="Previous outcome" aria-controls="les-outcome-list">←</button>
+        <button class="les-play" type="button" aria-controls="les-outcome-list">Pause</button>
+        <button class="les-next" type="button" aria-label="Next outcome" aria-controls="les-outcome-list">→</button>
+      </div>
+    </div>
+    <div class="les-status" role="status" aria-atomic="true"></div>
+  </div>
+</section>
 <section class="detail-section alt"><div class="wrap detail-grid"><h2>Why Apprendii</h2><div><p>Founded by Hector Martinez, Apprendii's Learning Experience Studio draws on more than 25 years of experience in instructional design, leadership development and workforce learning.</p><p>Hector's professional background includes developing learning programs for global teams at SiriusXM, adapting leadership programs for international audiences at New York Life and teaching graduate courses in training and e-learning design at New York Institute of Technology.</p></div></div></section>
-<section class="section"><div class="wrap"><div class="contact-box"><div><h3>Discuss a learning project</h3><p>Tell us what you're building, what you already have and where you could use support.</p></div><div class="actions"><a class="btn primary" href="mailto:hector.martinez@gmail.com">Contact Apprendii</a><a class="btn" href="https://www.linkedin.com/in/hectorm/" target="_blank" rel="noopener">LinkedIn</a></div></div></div></section></main><footer><div class="wrap footer-grid"><div>Apprendii | Organizational effectiveness consulting</div><div>© 2026 Apprendii</div><div class="footer-links"><a href="https://www.linkedin.com/in/hectorm/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:hector.martinez@gmail.com">Email</a></div></div></footer><script src="assets/js/site.js"></script></body></html>
+<section class="section"><div class="wrap"><div class="contact-box"><div><h3>Discuss a learning project</h3><p>Tell us what you're building, what you already have and where you could use support.</p></div><div class="actions"><a class="btn primary" href="mailto:hector.martinez@gmail.com">Contact Apprendii</a><a class="btn" href="https://www.linkedin.com/in/hectorm/" target="_blank" rel="noopener">LinkedIn</a></div></div></div></section></main><footer><div class="wrap footer-grid"><div>Apprendii | Organizational effectiveness consulting</div><div>© 2026 Apprendii</div><div class="footer-links"><a href="https://www.linkedin.com/in/hectorm/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:hector.martinez@gmail.com">Email</a></div></div></footer><script src="assets/js/site.js"></script><script>
+(() => {
+  const section = document.querySelector('[data-les-outcomes]');
+  if (!section) return;
+
+  const lines = [...section.querySelectorAll('.les-line')];
+  const ticks = [...section.querySelectorAll('.les-ticks span')];
+  const controls = section.querySelector('.les-controls');
+  const play = section.querySelector('.les-play');
+  const count = section.querySelector('.les-count');
+  const status = section.querySelector('.les-status');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0;
+  let timer;
+  let playing = !motion.matches;
+  let inView = !('IntersectionObserver' in window);
+
+  function show(index, announce = false) {
+    current = (index + lines.length) % lines.length;
+    lines.forEach((line, position) => {
+      const active = position === current;
+      line.toggleAttribute('data-current', active);
+      line.setAttribute('aria-hidden', String(!active));
+      ticks[position].toggleAttribute('data-current', active);
+    });
+    count.textContent = `${current + 1} / ${lines.length}`;
+    if (announce) {
+      status.textContent = `Outcome ${current + 1} of ${lines.length}. ${lines[current].textContent.trim()}`;
+    }
+  }
+
+  function schedule() {
+    window.clearTimeout(timer);
+    const rotating = playing && inView && !document.hidden;
+    section.toggleAttribute('data-rotating', rotating);
+    play.textContent = playing ? 'Pause' : 'Play';
+    play.setAttribute('aria-label', playing ? 'Pause outcomes' : 'Play outcomes');
+    if (rotating) {
+      const delay = lines[current].textContent.trim().length > 40 ? 6000 : 5000;
+      timer = window.setTimeout(() => {
+        show(current + 1);
+        schedule();
+      }, delay);
+    }
+  }
+
+  function navigate(direction) {
+    playing = false;
+    show(current + direction, true);
+    schedule();
+  }
+
+  section.querySelector('.les-prev').addEventListener('click', () => navigate(-1));
+  section.querySelector('.les-next').addEventListener('click', () => navigate(1));
+  play.addEventListener('click', () => {
+    playing = !playing;
+    schedule();
+  });
+  controls.addEventListener('focusin', (event) => {
+    // Pointer activation of Play/Pause must retain the state shown before the click.
+    if (event.relatedTarget && controls.contains(event.relatedTarget)) return;
+    if (!event.target.matches(':focus-visible')) return;
+    playing = false;
+    schedule();
+  });
+  controls.addEventListener('keydown', (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      navigate(event.key === 'ArrowRight' ? 1 : -1);
+    }
+  });
+  motion.addEventListener('change', (event) => {
+    if (event.matches) playing = false;
+    schedule();
+  });
+  document.addEventListener('visibilitychange', schedule);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= 0.35;
+      schedule();
+    }, { threshold: 0.35 });
+    observer.observe(section);
+  }
+
+  show(0);
+  section.setAttribute('data-enhanced', '');
+  controls.hidden = false;
+  schedule();
+})();
+</script></body></html>
