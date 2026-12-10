@@ -1,0 +1,21 @@
+# Apprendii
+
+> Apprendii is a boutique organizational effectiveness consultancy founded by Hector Martinez. It helps organizations improve how work gets done through leadership development, workflow design, custom learning and responsible AI enablement.
+
+## Consulting and practices
+
+- [Consulting](https://www.apprendii.com/consulting): Overview of Apprendii's consulting practices and partner engagements.
+- [Behavioral Orchestration Framework](https://www.apprendii.com/behavioral-orchestration-framework): Helps managers turn AI strategy into everyday execution.
+- [Workflow Design Studio](https://www.apprendii.com/workflow-design-studio): Assesses how work happens and redesigns workflows before adding technology.
+- [Learning Experience Studio](https://www.apprendii.com/learning-experience-studio): Designs and develops practical learning, practice and performance support.
+
+## Workshops and insights
+
+- [Workshops](https://www.apprendii.com/workshops): Five workshops for leaders, managers and teams working with AI.
+- [Executive Insights](https://www.apprendii.com/executive-insights): Research-informed perspectives on organizational effectiveness and changing work.
+- [AI Value Requires More Than Deployment. It Requires Redesigning the Work.](https://www.apprendii.com/ai-value-work-redesign): An executive insight on turning AI investments into organizational value.
+
+## About and contact
+
+- [Apprendii homepage](https://www.apprendii.com/): Overview of Apprendii and founder Hector Martinez.
+- [Contact](https://www.apprendii.com/contact): Published contact options for consulting, custom learning and partnerships.
