@@ -1,0 +1,9 @@
+.scene-picker{font:650 12px/1.25 system-ui,sans-serif;color:#e9be80;background:#132330;border:1px solid #536276;border-radius:6px;padding:8px 6px;max-width:170px;min-height:36px;cursor:pointer;flex-shrink:0}
+.scene-picker:focus-visible{outline:2px solid #eec180;outline-offset:3px}
+footer nav a[aria-current="page"]{color:#bdc9d3;text-decoration:none;pointer-events:none}
+@media(max-width:700px) and (orientation:portrait){.scene-picker{font-size:10px;max-width:118px;padding:6px 3px}.masthead .identity{min-width:0}footer nav a{padding:4px 0}}
+
+/* Keep the same chapter control, and emphasize its scene-transition state. */
+#sceneMount .icon-btn.scene-advance{color:#142332;background:#e7b878;border-color:#e7b878}
+#sceneMount .icon-btn.scene-advance:hover{background:#f3d19d;border-color:#f3d19d}
+#sceneMount .icon-btn.scene-advance:focus-visible{outline:2px solid #fff;outline-offset:3px}

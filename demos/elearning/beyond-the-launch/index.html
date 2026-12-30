@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow"><base href="/demos/elearning/beyond-the-launch/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#091724"><title>Beyond the Launch | Launch Day · Apprendii</title>
+<link rel="stylesheet" href="style.css?v=9"><link rel="stylesheet" href="launch.css?v=9">
+<link rel="stylesheet" href="scene-switch.css?v=20"><link rel="stylesheet" href="routine.css?v=9"><link rel="stylesheet" href="review.css?v=10"><link rel="stylesheet" href="conversation.css?v=12"><link rel="stylesheet" href="team.css?v=13"><link rel="stylesheet" href="pilot.css?v=15">
+<link rel="stylesheet" href="measure.css?v=16"><link rel="stylesheet" href="assessment.css?v=17"><link rel="stylesheet" href="reflection.css?v=18"></head>
+<body>
+<div id="sceneMount"></div>
+<template id="scene-1-template">
+<main class="experience launch-experience" aria-label="Beyond the Launch, Scene 1">
+<header class="masthead">
+ <div class="identity"><span class="brandmark" aria-label="Apprendii">A</span><div><span class="brand">APPRENDII</span><h1>Beyond the Launch</h1><span class="subtitle">Leading the human side of AI adoption</span></div></div>
+ <select class="scene-picker" aria-label="Choose scene"><option value="1">1 · Launch day</option><option value="2">2 · Routine</option><option value="3">3 · First week</option><option value="4">4 · Ask, then listen</option><option value="5">5 · Team huddle</option><option value="6">6 · In practice</option><option value="7">7 · Measuring change</option><option value="8">8 · Reflection</option><option value="9">9 · Apply the story</option><option value="10">10 · Your reflection</option></select>
+</header>
+<section class="launch-screen" id="screen" aria-label="Animated narrative">
+ <div class="launch-stage" id="stage" data-shot="establish">
+  <div class="launch-world" aria-hidden="true">
+   <img class="launch-bg plane" id="bg" src="art/launch/office.webp" alt="" draggable="false">
+   <div class="sunbeam" id="sunbeam"></div>
+   <img class="launch-person daniel plane" id="daniel" src="art/launch/daniel.webp" alt="" draggable="false">
+   <div class="maya-world" id="mayaWorld">
+    <img class="launch-person maya plane" id="maya" src="art/launch/maya.webp" alt="" draggable="false">
+    <img class="launch-monitor plane" id="monitor" src="art/launch/monitor.webp" alt="" draggable="false">
+   </div>
+   <div class="launch-vignette"></div>
+  </div>
+  <div class="location" id="location"><span class="location-dot"></span> CUSTOMER SERVICE · MORNING</div>
+  <div class="launch-intro scene-intro" id="intro"><div class="gold-line"></div><p>BEYOND THE LAUNCH</p><h2>Launch day</h2></div>
+  <div class="character-tag" id="tag" hidden><strong id="tagName"></strong><span id="tagRole"></span></div>
+  <section class="demo" id="demo" aria-label="Illustrative service assistant demo" hidden>
+   <div class="demo-head"><span class="demo-logo" aria-hidden="true">✦</span><div><strong>Service assistant</strong><span>Internal knowledge guide</span></div><span class="demo-status"><i></i> Ready</span></div>
+   <div class="demo-conversation">
+    <div class="demo-question" id="question">Where can a customer find a copy of their last invoice?</div>
+    <div class="demo-thinking" id="thinking" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="demo-answer" id="answer"><span class="answer-label">Service assistant</span><p>Sign in to the customer portal, open <strong>Billing</strong>, then select the invoice you want to download.</p><div class="demo-source"><span aria-hidden="true">✓</span> Customer help guide · Billing</div></div>
+   </div>
+   <div class="demo-note">Illustrative company process</div>
+  </section>
+ </div>
+ <div class="launch-caption" id="caption" hidden><span class="caption-by" id="by"></span><p id="line"></p></div>
+</section>
+<div class="controls">
+ <button class="main-control" id="play" aria-label="Play scene"><span id="playIcon" aria-hidden="true">▶</span><span id="playLabel">Play scene</span></button>
+ <div class="timeline"><div class="time-caption"><span id="beatLabel"></span><span id="time">0:00 / 0:55</span></div><input id="seek" aria-label="Scene timeline" type="range" min="0" max="55" step="0.05" value="0"><div class="chapter-buttons" id="chapterButtons" aria-label="Story chapters"></div></div>
+ <div class="tools"><button class="icon-btn" id="prev" aria-label="Previous story moment" title="Previous story moment">‹</button><button class="icon-btn" id="next" aria-label="Next story moment" title="Next story moment">›</button><button class="btn subtle" id="motion" aria-pressed="false">Reduce motion</button><button class="btn subtle" id="transcriptToggle" aria-expanded="false" aria-controls="transcript">Transcript</button></div>
+</div>
+<section id="transcript" class="transcript" hidden aria-label="Scene transcript"><h2>Scene transcript</h2><div id="transcriptBody"></div><button class="btn subtle" id="transcriptClose">Close transcript</button></section>
+<footer><span>Fictional workplace learning experience</span><nav aria-label="Motion study scenes"><a href="/demos/elearning/beyond-the-launch#scene-1" aria-current="page">Scene 1 · Launch day</a><a href="/demos/elearning/beyond-the-launch#scene-2">Scene 2 · Back to the routine</a><a href="/demos/elearning/beyond-the-launch#scene-3">Scene 3 · First week</a><a href="/demos/elearning/beyond-the-launch#scene-4">Scene 4 · Ask, then listen</a><a href="/demos/elearning/beyond-the-launch#scene-5">Scene 5 · Where judgment matters</a><a href="/demos/elearning/beyond-the-launch#scene-6">Scene 6 · Putting it into practice</a><a href="/demos/elearning/beyond-the-launch#scene-7">Scene 7 · Measuring what changed</a><a href="/demos/elearning/beyond-the-launch#scene-8">Scene 8 · Daniel’s reflection</a><a href="/demos/elearning/beyond-the-launch#scene-9">9 · Assessment</a><a href="/demos/elearning/beyond-the-launch#scene-10">10 · Your reflection</a></nav></footer>
+<div class="sr-only" id="live" aria-live="polite" aria-atomic="true"></div>
+</main>
+</template>
+<template id="scene-2-template">
+<main class="experience launch-experience routine-experience" aria-label="Beyond the Launch, Scene 2">
+<header class="masthead">
+ <div class="identity"><span class="brandmark" aria-label="Apprendii">A</span><div><span class="brand">APPRENDII</span><h1>Beyond the Launch</h1><span class="subtitle">Leading the human side of AI adoption</span></div></div>
+ <select class="scene-picker" aria-label="Choose scene"><option value="1">1 · Launch day</option><option value="2">2 · Routine</option><option value="3">3 · First week</option><option value="4">4 · Ask, then listen</option><option value="5">5 · Team huddle</option><option value="6">6 · In practice</option><option value="7">7 · Measuring change</option><option value="8">8 · Reflection</option><option value="9">9 · Apply the story</option><option value="10">10 · Your reflection</option></select>
+</header>
+<section class="launch-screen routine-screen" id="screen" aria-label="Animated narrative">
+ <div class="launch-stage routine-stage" id="stage" data-shot="establish">
+  <div class="routine-picture">
+   <img id="s2Office" class="routine-office" src="art/launch/office.webp" alt="" draggable="false">
+   <div class="routine-world" id="s2World" aria-hidden="true">
+    <img class="routine-maya" src="art/routine/maya-working.webp" alt="" draggable="false">
+    <img class="routine-monitor" src="art/launch/monitor.webp" alt="" draggable="false">
+   </div>
+   <div class="routine-shade"></div>
+   <div class="location" id="s2Location"><span class="location-dot"></span> CUSTOMER SERVICE · ONE WEEK LATER</div>
+   <div class="launch-intro scene-intro routine-intro" id="s2Intro"><div class="gold-line"></div><p>BEYOND THE LAUNCH</p><h2>Back to the usual routine</h2></div>
+   <div class="routine-room-tone" id="s2Call" hidden><span class="call-wave" id="s2Wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Customer call in progress</span></div>
+  </div>
+  <section id="s2Cutaway" class="routine-cutaway" aria-label="Maya’s screen" hidden>
+   <p class="cutaway-label">Maya’s screen</p>
+   <div class="routine-window">
+    <div class="routine-window-header"><i></i><i></i><i></i><span>Internal knowledge hub</span></div>
+    <div class="routine-tabs"><span id="s2TabAI" class="routine-tab active">Service assistant</span><span id="s2TabGuide" class="routine-tab">Knowledge base</span></div>
+    <div class="routine-app" id="s2AI">
+     <h3>Service assistant</h3>
+     <div class="routine-query" id="s2Query">What should I do if a customer sees two charges for the same order?</div>
+     <div class="routine-loading" id="s2Loading" aria-hidden="true" hidden><i></i><i></i><i></i></div>
+     <div class="routine-response" id="s2Response"><b>Service assistant</b><p>If both charges are confirmed, submit a billing correction request.</p><span class="routine-source">✓ Billing guide · Duplicate charges</span></div>
+    </div>
+    <div class="routine-app" id="s2Guide" hidden>
+     <span class="routine-doc-meta">BILLING / PAYMENT STATUS</span>
+     <h3>Duplicate charges</h3>
+     <div class="routine-rule" id="s2Rule">Check the status of both transactions before requesting a correction.</div>
+     <div class="routine-exception" id="s2Exception"><strong>When a charge is still pending</strong>Verify its status before starting a billing correction.</div>
+    </div>
+    <div class="routine-footer">Fictional company guidance</div>
+   </div>
+  </section>
+ </div>
+ <div class="launch-caption routine-caption" id="caption"><span class="caption-by" id="by"></span><p id="line"></p></div>
+</section>
+<div class="controls">
+ <button class="main-control" id="play" aria-label="Play scene"><span id="playIcon" aria-hidden="true">▶</span><span id="playLabel">Play scene</span></button>
+ <div class="timeline"><div class="time-caption"><span id="beatLabel"></span><span id="time">0:00 / 0:57</span></div><input id="seek" aria-label="Scene timeline" type="range" min="0" max="57" step="0.05" value="0"><div class="chapter-buttons" id="chapterButtons" aria-label="Story chapters"></div></div>
+ <div class="tools"><button class="icon-btn" id="prev" aria-label="Previous story moment" title="Previous story moment">‹</button><button class="icon-btn" id="next" aria-label="Next story moment" title="Next story moment">›</button><button class="btn subtle" id="motion" aria-pressed="false">Reduce motion</button><button class="btn subtle" id="transcriptToggle" aria-expanded="false" aria-controls="transcript">Transcript</button></div>
+</div>
+<section id="transcript" class="transcript" hidden aria-label="Scene transcript"><h2>Scene transcript</h2><div id="transcriptBody"></div><button class="btn subtle" id="transcriptClose">Close transcript</button></section>
+<footer><span>Fictional workplace learning experience</span><nav aria-label="Motion study scenes"><a href="/demos/elearning/beyond-the-launch#scene-1">Scene 1 · Launch day</a><a href="/demos/elearning/beyond-the-launch#scene-2" aria-current="page">Scene 2 · Back to the routine</a><a href="/demos/elearning/beyond-the-launch#scene-3">Scene 3 · First week</a><a href="/demos/elearning/beyond-the-launch#scene-4">Scene 4 · Ask, then listen</a><a href="/demos/elearning/beyond-the-launch#scene-5">Scene 5 · Where judgment matters</a><a href="/demos/elearning/beyond-the-launch#scene-6">Scene 6 · Putting it into practice</a><a href="/demos/elearning/beyond-the-launch#scene-7">Scene 7 · Measuring what changed</a><a href="/demos/elearning/beyond-the-launch#scene-8">Scene 8 · Daniel’s reflection</a><a href="/demos/elearning/beyond-the-launch#scene-9">9 · Assessment</a><a href="/demos/elearning/beyond-the-launch#scene-10">10 · Your reflection</a></nav></footer>
+<div class="sr-only" id="live" aria-live="polite" aria-atomic="true"></div>
+</main>
+</template>
+<template id="scene-3-template">
+<main class="experience launch-experience review-experience" aria-label="Beyond the Launch, Scene 3">
+<header class="masthead">
+ <div class="identity"><span class="brandmark" aria-label="Apprendii">A</span><div><span class="brand">APPRENDII</span><h1>Beyond the Launch</h1><span class="subtitle">Leading the human side of AI adoption</span></div></div>
+ <select class="scene-picker" aria-label="Choose scene"><option value="1">1 · Launch day</option><option value="2">2 · Routine</option><option value="3">3 · First week</option><option value="4">4 · Ask, then listen</option><option value="5">5 · Team huddle</option><option value="6">6 · In practice</option><option value="7">7 · Measuring change</option><option value="8">8 · Reflection</option><option value="9">9 · Apply the story</option><option value="10">10 · Your reflection</option></select>
+</header>
+<section class="launch-screen review-screen" id="screen" aria-label="Animated narrative">
+ <div class="launch-stage review-stage" id="stage" data-shot="establish">
+  <div class="review-picture">
+   <img id="revOffice" class="review-office" src="art/office.webp" alt="" draggable="false">
+   <img id="revDesk" class="review-desk" src="art/review/daniel-review.webp" alt="" draggable="false">
+   <div class="review-shade"></div>
+   <div class="location" id="revLocation"><span class="location-dot"></span> DANIEL’S OFFICE · END OF WEEK ONE</div>
+   <div class="launch-intro scene-intro review-intro" id="revIntro"><div class="gold-line"></div><p>BEYOND THE LAUNCH</p><h2>The first week</h2></div>
+  </div>
+  <section id="revPanel" class="review-cutaway" aria-label="Daniel’s screen" hidden>
+   <p class="review-data-label" id="revLabel">ASSISTANT USAGE REPORT</p>
+   <div id="revOverview" class="review-card">
+    <div class="review-period"><div><h3>Adoption at a glance</h3><p class="review-sub">40 team members with access</p></div><span>Week 1</span></div>
+    <div class="review-overview">
+     <div id="revRing" class="review-ring" role="img" aria-label="20 percent, eight of forty people used the assistant"><div class="review-ring-center"><strong id="revPercent">0%</strong><span>adoption</span></div></div>
+     <div class="review-summary"><div class="review-stat"><strong id="revUsed">0</strong><span>Used the assistant</span><small>Asked at least one question</small></div><div class="review-stat"><strong id="revUnused">40</strong><span>Haven’t tried it yet</span></div></div>
+    </div>
+    <div class="review-data-foot">Illustrative team data · First 5 working days</div>
+   </div>
+   <div id="revTrend" class="review-card" hidden>
+    <div class="review-period"><div><h3>Adoption during week one</h3><p class="review-sub">Total people who have tried it so far</p></div><span>Week 1</span></div>
+    <div>
+     <div class="review-chart" id="revChart" role="img" aria-label="Cumulative unique users: Monday 4, Tuesday 6, Wednesday 7, Thursday 8, Friday 8">
+      <div class="review-column"><div class="review-column-fill" data-value="4"><span class="review-column-value">4</span></div></div>
+      <div class="review-column"><div class="review-column-fill" data-value="6"><span class="review-column-value">6</span></div></div>
+      <div class="review-column"><div class="review-column-fill" data-value="7"><span class="review-column-value">7</span></div></div>
+      <div class="review-column"><div class="review-column-fill" data-value="8"><span class="review-column-value">8</span></div></div>
+      <div class="review-column"><div class="review-column-fill" data-value="8"><span class="review-column-value">8</span></div></div>
+     </div>
+     <div class="review-chart-labels" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
+    </div>
+    <div class="review-trend-note">No new users on Friday.</div>
+    <div class="review-data-foot">Illustrative team data · Unique users, cumulative</div>
+   </div>
+   <div id="revMessage" class="review-message" hidden>
+    <div class="review-msg-head"><span class="review-msg-avatar"><img src="art/routine/maya-working.webp" alt=""></span><div><strong>Maya</strong><span>Senior customer service representative</span></div></div>
+    <div class="review-msg-bubble" id="revBubble">Hi Maya. Could we talk for ten minutes about how the assistant fits into your calls? I’d like to understand what’s working and what isn’t.</div>
+    <div class="review-delivered" id="revSend">✓ Sent</div>
+   </div>
+  </section>
+ </div>
+ <div class="launch-caption review-caption" id="caption"><span class="caption-by" id="by"></span><p id="line"></p></div>
+</section>
+<div class="controls">
+ <button class="main-control" id="play" aria-label="Play scene"><span id="playIcon" aria-hidden="true">▶</span><span id="playLabel">Play scene</span></button>
+ <div class="timeline"><div class="time-caption"><span id="beatLabel"></span><span id="time">0:00 / 0:53</span></div><input id="seek" aria-label="Scene timeline" type="range" min="0" max="53" step="0.05" value="0"><div class="chapter-buttons" id="chapterButtons" aria-label="Story chapters"></div></div>
+ <div class="tools"><button class="icon-btn" id="prev" aria-label="Previous story moment" title="Previous story moment">‹</button><button class="icon-btn" id="next" aria-label="Next story moment" title="Next story moment">›</button><button class="btn subtle" id="motion" aria-pressed="false">Reduce motion</button><button class="btn subtle" id="transcriptToggle" aria-expanded="false" aria-controls="transcript">Transcript</button></div>
+</div>
+<section id="transcript" class="transcript" hidden aria-label="Scene transcript"><h2>Scene transcript</h2><div id="transcriptBody"></div><button class="btn subtle" id="transcriptClose">Close transcript</button></section>
+<footer><span>Fictional workplace learning experience</span><nav aria-label="Motion study scenes"><a href="/demos/elearning/beyond-the-launch#scene-1">Scene 1 · Launch day</a><a href="/demos/elearning/beyond-the-launch#scene-2">Scene 2 · Back to the routine</a><a href="/demos/elearning/beyond-the-launch#scene-3" aria-current="page">Scene 3 · First week</a><a href="/demos/elearning/beyond-the-launch#scene-4">Scene 4 · Ask, then listen</a><a href="/demos/elearning/beyond-the-launch#scene-5">Scene 5 · Where judgment matters</a><a href="/demos/elearning/beyond-the-launch#scene-6">Scene 6 · Putting it into practice</a><a href="/demos/elearning/beyond-the-launch#scene-7">Scene 7 · Measuring what changed</a><a href="/demos/elearning/beyond-the-launch#scene-8">Scene 8 · Daniel’s reflection</a><a href="/demos/elearning/beyond-the-launch#scene-9">9 · Assessment</a><a href="/demos/elearning/beyond-the-launch#scene-10">10 · Your reflection</a></nav></footer>
+<div class="sr-only" id="live" aria-live="polite" aria-atomic="true"></div>
+</main>
+</template>
+<template id="scene-4-template">
+<main class="experience launch-experience conversation-experience" aria-label="Beyond the Launch, Scene 4">
+<header class="masthead">
+ <div class="identity"><span class="brandmark" aria-label="Apprendii">A</span><div><span class="brand">APPRENDII</span><h1>Beyond the Launch</h1><span class="subtitle">Leading the human side of AI adoption</span></div></div>
+ <select class="scene-picker" aria-label="Choose scene"><option value="1">1 · Launch day</option><option value="2">2 · Routine</option><option value="3">3 · First week</option><option value="4">4 · Ask, then listen</option><option value="5">5 · Team huddle</option><option value="6">6 · In practice</option><option value="7">7 · Measuring change</option><option value="8">8 · Reflection</option><option value="9">9 · Apply the story</option><option value="10">10 · Your reflection</option></select>
+</header>
+<section class="launch-screen conversation-screen" id="screen" aria-label="Animated narrative">
+ <div class="launch-stage conversation-stage" id="stage" data-shot="establish">
+  <div class="conversation-wide">
+   <img id="convOffice" class="conversation-office" src="art/launch/office.webp" alt="" draggable="false">
+   <img id="convPeople" class="conversation-people" src="art/conversation/daniel-maya-full-monitor.webp" alt="" draggable="false">
+   <div class="conversation-shade"></div>
+   <div class="location" id="convLocation"><span class="location-dot"></span> CUSTOMER SERVICE · NEXT WORKING DAY</div>
+   <div class="launch-intro scene-intro conversation-intro" id="convIntro"><div class="gold-line"></div><p>BEYOND THE LAUNCH</p><h2>Ask, then listen</h2></div>
+  </div>
+  <div class="conversation-split" id="convSplit" aria-hidden="true" hidden>
+   <div class="conversation-panel panel-daniel" id="danielPanel">
+    <img class="panel-bg" src="art/launch/office.webp" alt="" draggable="false">
+    <img class="panel-people" id="danielClose" src="art/conversation/daniel-maya-full-monitor.webp" alt="" draggable="false">
+    <div class="panel-vignette"></div>
+   </div>
+   <div class="conversation-panel panel-maya" id="mayaPanel">
+    <img class="panel-bg" src="art/launch/office.webp" alt="" draggable="false">
+    <img class="panel-people" id="mayaClose" src="art/conversation/daniel-maya-full-monitor.webp" alt="" draggable="false">
+    <div class="panel-vignette"></div>
+   </div>
+  </div>
+  <div class="conversation-memory" id="convMemory" aria-hidden="true" hidden><img id="convMemoryImage" src="art/memory.webp" alt="" draggable="false"></div>
+ </div>
+ <div class="launch-caption conversation-caption" id="caption"><span class="caption-by" id="by"></span><p id="line"></p></div>
+</section>
+<div class="controls">
+ <button class="main-control" id="play" aria-label="Play scene"><span id="playIcon" aria-hidden="true">▶</span><span id="playLabel">Play scene</span></button>
+ <div class="timeline"><div class="time-caption"><span id="beatLabel"></span><span id="time">0:00 / 0:59</span></div><input id="seek" aria-label="Scene timeline" type="range" min="0" max="59" step="0.05" value="0"><div class="chapter-buttons" id="chapterButtons" aria-label="Story chapters"></div></div>
+ <div class="tools"><button class="icon-btn" id="prev" aria-label="Previous story moment" title="Previous story moment">‹</button><button class="icon-btn" id="next" aria-label="Next story moment" title="Next story moment">›</button><button class="btn subtle" id="motion" aria-pressed="false">Reduce motion</button><button class="btn subtle" id="transcriptToggle" aria-expanded="false" aria-controls="transcript">Transcript</button></div>
+</div>
+<section id="transcript" class="transcript" hidden aria-label="Scene transcript"><h2>Scene transcript</h2><div id="transcriptBody"></div><button class="btn subtle" id="transcriptClose">Close transcript</button></section>
+<footer><span>Fictional workplace learning experience</span><nav aria-label="Motion study scenes"><a href="/demos/elearning/beyond-the-launch#scene-1">Scene 1 · Launch day</a><a href="/demos/elearning/beyond-the-launch#scene-2">Scene 2 · Back to the routine</a><a href="/demos/elearning/beyond-the-launch#scene-3">Scene 3 · First week</a><a href="/demos/elearning/beyond-the-launch#scene-4" aria-current="page">Scene 4 · Ask, then listen</a><a href="/demos/elearning/beyond-the-launch#scene-5">Scene 5 · Where judgment matters</a><a href="/demos/elearning/beyond-the-launch#scene-6">Scene 6 · Putting it into practice</a><a href="/demos/elearning/beyond-the-launch#scene-7">Scene 7 · Measuring what changed</a><a href="/demos/elearning/beyond-the-launch#scene-8">Scene 8 · Daniel’s reflection</a><a href="/demos/elearning/beyond-the-launch#scene-9">9 · Assessment</a><a href="/demos/elearning/beyond-the-launch#scene-10">10 · Your reflection</a></nav></footer>
+<div class="sr-only" id="live" aria-live="polite" aria-atomic="true"></div>
+</main>
+</template>
+<template id="scene-5-template">
+<main class="experience launch-experience team-experience" aria-label="Beyond the Launch, Scene 5">
+<header class="masthead">
+ <div class="identity"><span class="brandmark" aria-label="Apprendii">A</span><div><span class="brand">APPRENDII</span><h1>Beyond the Launch</h1><span class="subtitle">Leading the human side of AI adoption</span></div></div>
+ <select class="scene-picker" aria-label="Choose scene"><option value="1">1 · Launch day</option><option value="2">2 · Routine</option><option value="3">3 · First week</option><option value="4">4 · Ask, then listen</option><option value="5">5 · Team huddle</option><option value="6">6 · In practice</option><option value="7">7 · Measuring change</option><option value="8">8 · Reflection</option><option value="9">9 · Apply the story</option><option value="10">10 · Your reflection</option></select>
+</header>
+<section class="launch-screen team-screen" id="screen" aria-label="Animated narrative">
+ <div class="launch-stage team-stage" id="stage" data-shot="intro" data-board="false">
+  <div class="team-wide">
+   <img id="teamRoom" class="team-room" src="art/team/room.webp" alt="" draggable="false">
+   <img id="teamPeople" class="team-people" src="art/team/group.webp" alt="" draggable="false">
+   <div class="team-shade"></div>
+   <div class="location" id="teamLocation"><span class="location-dot"></span> TEAM HUDDLE · LATER THAT WEEK</div>
+   <div class="launch-intro scene-intro team-intro" id="teamIntro"><div class="gold-line"></div><p>BEYOND THE LAUNCH</p><h2>Where judgment matters</h2></div>
+  </div>
+  <div class="team-workshop" id="teamWorkshop" hidden>
+   <div class="team-portrait" id="teamPortrait" data-person="maya" aria-hidden="true">
+    <img class="team-room" src="art/team/room.webp" alt="" draggable="false">
+    <img id="teamFocus" class="team-focus" src="art/team/group.webp" alt="" draggable="false">
+    <div class="team-person-tag"><strong id="teamName"></strong><span id="teamRole"></span></div>
+   </div>
+   <section class="team-board" aria-label="Team's working guide">
+    <div class="team-board-top"><h3>AI helps. People decide.</h3><p>Working through three common customer questions.</p></div>
+    <div class="team-cases" id="teamCases"></div>
+    <p class="team-next-note" id="teamNextNote" hidden>Next: Test the guide on real calls together.</p>
+   </section>
+  </div>
+ </div>
+ <div class="launch-caption team-caption" id="caption"><span class="caption-by" id="by"></span><p id="line"></p></div>
+</section>
+<div class="controls">
+ <button class="main-control" id="play" aria-label="Play scene"><span id="playIcon" aria-hidden="true">▶</span><span id="playLabel">Play scene</span></button>
+ <div class="timeline"><div class="time-caption"><span id="beatLabel"></span><span id="time">0:00 / 1:02</span></div><input id="seek" aria-label="Scene timeline" type="range" min="0" max="62" step="0.05" value="0"><div class="chapter-buttons" id="chapterButtons" aria-label="Story chapters"></div></div>
+ <div class="tools"><button class="icon-btn" id="prev" aria-label="Previous story moment" title="Previous story moment">‹</button><button class="icon-btn" id="next" aria-label="Next story moment" title="Next story moment">›</button><button class="btn subtle" id="motion" aria-pressed="false">Reduce motion</button><button class="btn subtle" id="transcriptToggle" aria-expanded="false" aria-controls="transcript">Transcript</button></div>
+</div>
+<section id="transcript" class="transcript" hidden aria-label="Scene transcript"><h2>Scene transcript</h2><div id="transcriptBody"></div><button class="btn subtle" id="transcriptClose">Close transcript</button></section>
+<footer><span>Fictional workplace learning experience</span><nav aria-label="Motion study scenes"><a href="/demos/elearning/beyond-the-launch#scene-1">Scene 1 · Launch day</a><a href="/demos/elearning/beyond-the-launch#scene-2">Scene 2 · Back to the routine</a><a href="/demos/elearning/beyond-the-launch#scene-3">Scene 3 · First week</a><a href="/demos/elearning/beyond-the-launch#scene-4">Scene 4 · Ask, then listen</a><a href="/demos/elearning/beyond-the-launch#scene-5" aria-current="page">Scene 5 · Where judgment matters</a><a href="/demos/elearning/beyond-the-launch#scene-6">Scene 6 · Putting it into practice</a><a href="/demos/elearning/beyond-the-launch#scene-7">Scene 7 · Measuring what changed</a><a href="/demos/elearning/beyond-the-launch#scene-8">Scene 8 · Daniel’s reflection</a><a href="/demos/elearning/beyond-the-launch#scene-9">9 · Assessment</a><a href="/demos/elearning/beyond-the-launch#scene-10">10 · Your reflection</a></nav></footer>
+<div class="sr-only" id="live" aria-live="polite" aria-atomic="true"></div>
+</main>
+</template>
+<template id="scene-6-template">
+<main class="experience launch-experience pilot-experience" aria-label="Beyond the Launch, Scene 6">
+<header class="masthead">
+ <div class="identity"><span class="brandmark" aria-label="Apprendii">A</span><div><span class="brand">APPRENDII</span><h1>Beyond the Launch</h1><span class="subtitle">Leading the human side of AI adoption</span></div></div>
+ <select class="scene-picker" aria-label="Choose scene"><option value="1">1 · Launch day</option><option value="2">2 · Routine</option><option value="3">3 · First week</option><option value="4">4 · Ask, then listen</option><option value="5">5 · Team huddle</option><option value="6">6 · In practice</option><option value="7">7 · Measuring change</option><option value="8">8 · Reflection</option><option value="9">9 · Apply the story</option><option value="10">10 · Your reflection</option></select>
+</header>
+<section class="launch-screen pilot-screen" id="screen" aria-label="Animated narrative">
+ <div class="launch-stage pilot-stage" id="stage" data-shot="intro" data-cutaway="false">
+  <div class="pilot-world">
+   <img id="pilotOffice" class="pilot-office" src="art/launch/office.webp" alt="" draggable="false">
+   <div id="pilotMaya" class="pilot-foreground">
+    <img class="pilot-maya" src="art/pilot/maya-on-call.webp" alt="" draggable="false">
+    <div class="pilot-desk-card" aria-hidden="true"><b>TEAM GUIDE</b><i></i><i></i><i></i></div>
+   </div>
+   <div class="pilot-shade"></div>
+   <div class="location" id="pilotLocation"><span class="location-dot"></span> CUSTOMER SERVICE · THE NEXT DAY</div>
+   <div class="launch-intro scene-intro pilot-intro" id="pilotIntro"><div class="gold-line"></div><p>BEYOND THE LAUNCH</p><h2>Putting it into practice</h2></div>
+  </div>
+  <div class="pilot-cutaway" id="pilotCutaway" hidden>
+   <div class="pilot-portrait" aria-hidden="true">
+    <img class="pilot-office" src="art/launch/office.webp" alt="" draggable="false">
+    <img id="pilotFace" class="pilot-face" src="art/pilot/maya-on-call.webp" alt="" draggable="false">
+    <div class="pilot-call-chip" id="pilotCallChip"><span class="pilot-wave" id="pilotWave"><i></i><i></i><i></i><i></i><i></i></span><span id="pilotCallLabel"></span></div>
+   </div>
+   <div class="pilot-panel" id="pilotPanel">
+    <section class="pilot-job-aid" id="pilotGuide" aria-label="Printed team decision guide" hidden>
+     <div class="pilot-desk-label">Maya’s printed job aid</div>
+     <div class="pilot-paper">
+      <div class="pilot-paper-head"><span>TEAM DECISION GUIDE</span><h3>AI helps. People decide.</h3></div>
+      <div class="pilot-routes" id="pilotRoutes">
+       <div class="pilot-route" data-route="ai"><i></i><span>Routine question</span><strong>Use AI to find guidance</strong></div>
+       <div class="pilot-route" data-route="account"><i></i><span>Account-specific question</span><strong>Check the account</strong></div>
+       <div class="pilot-route" data-route="human"><i></i><span>Exception request</span><strong>Use human judgment</strong></div>
+      </div>
+     </div>
+    </section>
+    <div class="pilot-screen-label" id="pilotScreenLabel" hidden>Maya’s screen</div>
+    <section class="pilot-window" id="pilotAI" aria-label="Simulated service assistant" hidden>
+     <div class="pilot-window-head"><strong>Service assistant</strong><small>Internal knowledge hub</small></div>
+     <div class="pilot-window-body">
+      <div class="pilot-query" id="pilotQuery"></div>
+      <div class="pilot-answer" id="pilotAnswer"><b>Service assistant</b><p>The approved payment policy lists online card payment and bank transfer.</p></div>
+      <div class="pilot-source" id="pilotSource"><span class="pilot-source-doc"><strong>Payment options · Approved policy</strong><small>Online card payment · Bank transfer</small></span><span class="pilot-source-check">✓ Source checked</span></div>
+      <p class="pilot-card-note">Illustrative company guidance</p>
+     </div>
+    </section>
+    <section class="pilot-window" id="pilotRecordWindow" aria-label="Illustrative account transaction record" hidden>
+     <div class="pilot-window-head"><strong>Account system</strong><small>Transaction records</small></div>
+     <div class="pilot-window-body">
+      <div class="pilot-account-label">Transaction history <span>Same order</span></div>
+      <div class="pilot-record-head"><span>Transaction</span><span>Status</span></div>
+      <div class="pilot-record" id="pilotRecord1"><div><strong>Payment 1</strong><span>Card payment</span></div><span class="pilot-record-status">Completed</span></div>
+      <div class="pilot-record pending" id="pilotRecord2"><div><strong>Payment 2</strong><span>Card payment</span></div><span class="pilot-record-status">Pending</span></div>
+      <div class="pilot-verify" id="pilotVerify" hidden>Record reviewed: One completed payment · One pending payment.</div>
+      <p class="pilot-card-note">Fictional transaction record · No customer data</p>
+     </div>
+    </section>
+    <section class="pilot-window" id="pilotMessage" aria-label="Fictional team messages" hidden>
+     <div class="pilot-window-head"><div class="pilot-message-head"><div class="pilot-avatar pilot-avatar--daniel"><img src="art/launch/daniel.webp" alt=""></div><div><strong>Daniel</strong><small>Customer service director</small></div></div><small>Team chat</small></div>
+     <div class="pilot-window-body pilot-thread">
+      <div class="pilot-msg" id="pilotMsgMaya"><div class="pilot-avatar"><img src="art/routine/maya-working.webp" alt=""></div><div class="pilot-msg-main"><span class="pilot-msg-name">Maya</span><div class="pilot-msg-bubble" id="pilotTextMaya"></div></div></div>
+      <div class="pilot-msg reply" id="pilotMsgDaniel"><div class="pilot-avatar pilot-avatar--daniel"><img src="art/launch/daniel.webp" alt=""></div><div class="pilot-msg-main"><span class="pilot-msg-name">Daniel</span><div class="pilot-msg-bubble" id="pilotTextDaniel"></div></div></div>
+      <div class="pilot-message-state" id="pilotMsgState">✓ Conversation updated</div>
+     </div>
+    </section>
+   </div>
+  </div>
+ </div>
+ <div class="launch-caption pilot-caption" id="caption"><span class="caption-by" id="by"></span><p id="line"></p></div>
+</section>
+<div class="controls">
+ <button class="main-control" id="play" aria-label="Play scene"><span id="playIcon" aria-hidden="true">▶</span><span id="playLabel">Play scene</span></button>
+ <div class="timeline"><div class="time-caption"><span id="beatLabel"></span><span id="time">0:00 / 1:10</span></div><input id="seek" aria-label="Scene timeline" type="range" min="0" max="70" step="0.05" value="0"><div class="chapter-buttons" id="chapterButtons" aria-label="Story chapters"></div></div>
+ <div class="tools"><button class="icon-btn" id="prev" aria-label="Previous story moment" title="Previous story moment">‹</button><button class="icon-btn" id="next" aria-label="Next story moment" title="Next story moment">›</button><button class="btn subtle" id="motion" aria-pressed="false">Reduce motion</button><button class="btn subtle" id="transcriptToggle" aria-expanded="false" aria-controls="transcript">Transcript</button></div>
+</div>
+<section id="transcript" class="transcript" hidden aria-label="Scene transcript"><h2>Scene transcript</h2><div id="transcriptBody"></div><button class="btn subtle" id="transcriptClose">Close transcript</button></section>
+<footer><span>Fictional workplace learning experience</span><nav aria-label="Motion study scenes"><a href="/demos/elearning/beyond-the-launch#scene-1">Scene 1 · Launch day</a><a href="/demos/elearning/beyond-the-launch#scene-2">Scene 2 · Back to the routine</a><a href="/demos/elearning/beyond-the-launch#scene-3">Scene 3 · First week</a><a href="/demos/elearning/beyond-the-launch#scene-4">Scene 4 · Ask, then listen</a><a href="/demos/elearning/beyond-the-launch#scene-5">Scene 5 · Where judgment matters</a><a href="/demos/elearning/beyond-the-launch#scene-6" aria-current="page">Scene 6 · Putting it into practice</a><a href="/demos/elearning/beyond-the-launch#scene-7">Scene 7 · Measuring what changed</a><a href="/demos/elearning/beyond-the-launch#scene-8">Scene 8 · Daniel’s reflection</a><a href="/demos/elearning/beyond-the-launch#scene-9">9 · Assessment</a><a href="/demos/elearning/beyond-the-launch#scene-10">10 · Your reflection</a></nav></footer>
+<div class="sr-only" id="live" aria-live="polite" aria-atomic="true"></div>
+</main>
+</template>
+<template id="scene-7-template">
+<main class="experience launch-experience review-experience measure-experience" aria-label="Beyond the Launch, Scene 7">
+<header class="masthead">
+ <div class="identity"><span class="brandmark" aria-label="Apprendii">A</span><div><span class="brand">APPRENDII</span><h1>Beyond the Launch</h1><span class="subtitle">Leading the human side of AI adoption</span></div></div>
+ <select class="scene-picker" aria-label="Choose scene"><option value="1">1 · Launch day</option><option value="2">2 · Routine</option><option value="3">3 · First week</option><option value="4">4 · Ask, then listen</option><option value="5">5 · Team huddle</option><option value="6">6 · In practice</option><option value="7">7 · Measuring change</option><option value="8">8 · Reflection</option><option value="9">9 · Apply the story</option><option value="10">10 · Your reflection</option></select>
+</header>
+<section class="launch-screen review-screen measure-screen" id="screen" aria-label="Animated narrative">
+ <div class="launch-stage review-stage measure-stage" id="stage" data-shot="establish">
+  <div class="review-picture">
+   <img id="msOffice" class="review-office" src="art/office.webp" alt="" draggable="false">
+   <img id="msDesk" class="review-desk" src="art/review/daniel-review.webp" alt="" draggable="false">
+   <div id="msRecall" class="measure-recall" aria-hidden="true" hidden><img class="measure-recall-bg" src="art/launch/office.webp" alt="" draggable="false"><img class="measure-recall-maya" src="art/pilot/maya-on-call.webp" alt="" draggable="false"><span class="measure-recall-label">EARLIER · MAYA’S PILOT</span></div>
+   <div class="review-shade"></div>
+   <div class="location" id="msLocation"><span class="location-dot"></span> DANIEL’S OFFICE · EARLY PILOT REVIEW</div>
+   <div class="launch-intro scene-intro review-intro" id="msIntro"><div class="gold-line"></div><p>BEYOND THE LAUNCH</p><h2>Measuring what changed</h2></div>
+  </div>
+  <section id="msPanel" class="review-cutaway measure-cutaway" aria-label="Daniel’s review of the pilot" hidden>
+   <p class="review-data-label" id="msLabel">PILOT REVIEW</p>
+   <div id="msAdoption" class="review-card measure-card" hidden>
+    <div class="review-period"><div><h3>More people are trying the assistant</h3><p class="review-sub">Cumulative unique users · 40 team members</p></div></div>
+    <div class="measure-bars" role="img" aria-label="Week one: 8 of 40, 20 percent. Early pilot review: 24 of 40, 60 percent.">
+     <div class="measure-bar-row"><span>Week 1</span><div class="measure-bar-track"><div id="msBar1" class="measure-bar baseline"></div></div><strong>20%</strong><small>8 of 40</small></div>
+     <div class="measure-bar-row"><span>Early pilot review</span><div class="measure-bar-track"><div id="msBar2" class="measure-bar current"></div></div><strong>60%</strong><small>24 of 40</small></div>
+    </div>
+    <div class="measure-note">Adoption tells us who tried it, not whether their work improved.</div>
+    <div class="review-data-foot">Illustrative team data · Prior baseline and early pilot snapshot</div>
+   </div>
+   <div id="msWork" class="review-card measure-card" hidden>
+    <div><h3>What happened on real calls?</h3><p class="review-sub">Two examples from Maya’s pilot</p></div>
+    <div class="measure-evidence" id="msWork1"><span class="measure-evidence-icon" aria-hidden="true">✓</span><div><strong>Routine payment question</strong><p>Found guidance, checked the approved policy, then explained it.</p></div></div>
+    <div class="measure-evidence gold" id="msWork2"><span class="measure-evidence-icon" aria-hidden="true">✓</span><div><strong>Pending charge</strong><p>Verified the customer’s actual account before responding.</p></div></div>
+    <div class="review-data-foot">Early examples · Review more calls for quality, accuracy and unnecessary rework.</div>
+   </div>
+   <div id="msFeedback" class="review-card measure-card" hidden>
+    <div><h3>What is the team experiencing?</h3><p class="review-sub">Pilot feedback · Maya</p></div>
+    <div class="measure-feedback" id="msQuote"><div class="review-msg-head"><span class="review-msg-avatar"><img src="art/routine/maya-working.webp" alt=""></span><div><strong>Maya</strong><span>Customer service representative</span></div></div><p>“The guide helped today. I used the assistant for payment options and checked the actual account for a pending charge.”</p></div>
+    <div class="measure-note" id="msPrompt">Ask the team: Where does the guide help? Where does it need to change?</div>
+    <div class="review-data-foot">One employee’s feedback · Not a team-wide conclusion</div>
+   </div>
+   <div id="msTogether" class="review-card measure-card" hidden>
+    <div><h3>Measure what matters</h3><p class="review-sub">Three pieces of evidence, one better workflow</p></div>
+    <div class="measure-evidence" id="msSummary1"><span class="measure-evidence-icon" aria-hidden="true">1</span><div><strong>Adoption</strong><p>Who is trying the assistant, and when?</p></div></div>
+    <div class="measure-evidence gold" id="msSummary2"><span class="measure-evidence-icon" aria-hidden="true">2</span><div><strong>Work performance</strong><p>Are answers accurate and decisions well supported?</p></div></div>
+    <div class="measure-evidence violet" id="msSummary3"><span class="measure-evidence-icon" aria-hidden="true">3</span><div><strong>Team feedback</strong><p>What helps people work better? What needs refining?</p></div></div>
+    <div class="review-data-foot">Next: review more calls and improve the guide together.</div>
+   </div>
+  </section>
+ </div>
+ <div class="launch-caption review-caption" id="caption"><span class="caption-by" id="by"></span><p id="line"></p></div>
+</section>
+<div class="controls">
+ <button class="main-control" id="play" aria-label="Play scene"><span id="playIcon" aria-hidden="true">▶</span><span id="playLabel">Play scene</span></button>
+ <div class="timeline"><div class="time-caption"><span id="beatLabel"></span><span id="time">0:00 / 1:04</span></div><input id="seek" aria-label="Scene timeline" type="range" min="0" max="64" step="0.05" value="0"><div class="chapter-buttons" id="chapterButtons" aria-label="Story chapters"></div></div>
+ <div class="tools"><button class="icon-btn" id="prev" aria-label="Previous story moment" title="Previous story moment">‹</button><button class="icon-btn" id="next" aria-label="Next story moment" title="Next story moment">›</button><button class="btn subtle" id="motion" aria-pressed="false">Reduce motion</button><button class="btn subtle" id="transcriptToggle" aria-expanded="false" aria-controls="transcript">Transcript</button></div>
+</div>
+<section id="transcript" class="transcript" hidden aria-label="Scene transcript"><h2>Scene transcript</h2><div id="transcriptBody"></div><button class="btn subtle" id="transcriptClose">Close transcript</button></section>
+<footer><span>Fictional workplace learning experience</span><nav aria-label="Motion study scenes"><a href="/demos/elearning/beyond-the-launch#scene-1">Scene 1 · Launch day</a><a href="/demos/elearning/beyond-the-launch#scene-2">Scene 2 · Back to the routine</a><a href="/demos/elearning/beyond-the-launch#scene-3">Scene 3 · First week</a><a href="/demos/elearning/beyond-the-launch#scene-4">Scene 4 · Ask, then listen</a><a href="/demos/elearning/beyond-the-launch#scene-5">Scene 5 · Where judgment matters</a><a href="/demos/elearning/beyond-the-launch#scene-6">Scene 6 · Putting it into practice</a><a href="/demos/elearning/beyond-the-launch#scene-7" aria-current="page">Scene 7 · Measuring what changed</a><a href="/demos/elearning/beyond-the-launch#scene-8">Scene 8 · Daniel’s reflection</a><a href="/demos/elearning/beyond-the-launch#scene-9">9 · Assessment</a><a href="/demos/elearning/beyond-the-launch#scene-10">10 · Your reflection</a></nav></footer>
+<div class="sr-only" id="live" aria-live="polite" aria-atomic="true"></div>
+</main>
+</template>
+<template id="scene-8-template">
+<main class="experience" aria-label="Beyond the Launch">
+  <header class="masthead">
+    <div class="identity"><span class="brandmark" aria-label="Apprendii">A</span><div><span class="brand">APPRENDII</span><h1>Beyond the Launch</h1><span class="subtitle">Leading the human side of AI adoption</span></div></div>
+    <select class="scene-picker" aria-label="Choose scene"><option value="1">1 · Launch day</option><option value="2">2 · Routine</option><option value="3">3 · First week</option><option value="4">4 · Ask, then listen</option><option value="5">5 · Team huddle</option><option value="6">6 · In practice</option><option value="7">7 · Measuring change</option><option value="8">8 · Reflection</option><option value="9">9 · Apply the story</option><option value="10">10 · Your reflection</option></select>
+  </header>
+  <section class="screen" aria-label="Animated story" id="screen">
+    <div class="art-stage" id="artStage">
+      <div id="office" class="layer office" aria-hidden="true"></div>
+      <div class="light" aria-hidden="true"></div>
+      <div id="desk" class="layer desk" aria-hidden="true"></div>
+      <div id="plant" class="layer sprite plant" aria-hidden="true"></div>
+      <div class="atmosphere" aria-hidden="true"></div>
+      <div id="memory" class="memory" aria-hidden="true"><div class="memory-picture"></div><div class="memory-label">EARLIER THAT WEEK</div><p id="memoryQuote"></p></div>
+      <div class="location"><span class="location-dot"></span> <span id="locationText">DANIEL’S OFFICE · EVENING</span></div>
+      <div class="scene-intro" id="sceneIntro"><div class="gold-line"></div><p>BEYOND THE LAUNCH</p><h2>What I missed</h2></div>
+      <div class="thought" id="thought"><div class="thought-by" id="thoughtBy"></div><p id="thoughtText"></p></div>
+      <div class="vignette" aria-hidden="true"></div>
+    </div>
+    <aside class="journal" id="journal" aria-label="Daniel’s notebook" inert>
+      <div class="journal-photo"></div>
+      <div class="notebook">
+        <div class="notebook-head"><div><span class="journal-eyebrow">DANIEL’S NOTEBOOK</span><h2 id="journalTitle">What I missed</h2></div><span class="page-number" id="pageNumber">01</span></div>
+        <div class="written" id="written" aria-hidden="true"></div>
+        <div class="pen" id="pen" aria-hidden="true"></div>
+        <p class="journal-foot" id="journalFoot"></p>
+      </div>
+    </aside>
+    <div class="completion" id="completion" hidden tabindex="-1"><span class="completion-kicker">DANIEL’S TAKEAWAY</span><h2>Introducing a new AI tool is also an adoption challenge.</h2><p>Successful adoption requires leaders and employees to work together to determine how AI fits into their work and where human judgment remains essential.</p><p>Where could your team help shape how AI is integrated into their work?</p><div class="assessment-completion-actions"><button id="replayEnd" class="btn primary">Replay scene</button><a class="assessment-next-link" href="/demos/elearning/beyond-the-launch#scene-9">Continue to assessment</a></div></div>
+  </section>
+  <div class="controls">
+    <button class="main-control" id="play" aria-label="Play scene"><span id="playIcon" aria-hidden="true">▶</span><span id="playLabel">Play scene</span></button>
+    <div class="timeline">
+      <div class="time-caption"><span id="beatLabel">01 / 05 · Establishing shot</span><span id="time">0:00 / 0:52</span></div>
+      <input id="seek" aria-label="Scene timeline" type="range" min="0" max="52" step="0.05" value="0">
+      <div class="chapter-buttons" id="chapterButtons" aria-label="Story chapters"></div>
+    </div>
+    <div class="tools">
+      <button class="icon-btn" id="prev" aria-label="Previous story moment" title="Previous story moment">‹</button>
+      <button class="icon-btn" id="next" aria-label="Next story moment" title="Next story moment">›</button>
+      <button class="btn subtle" id="motion" aria-pressed="false">Reduce motion</button>
+      <button class="btn subtle" id="transcriptToggle" aria-expanded="false" aria-controls="transcript">Transcript</button>
+    </div>
+  </div>
+  <section id="transcript" class="transcript" hidden aria-label="Scene transcript"><h2>Scene transcript</h2><div id="transcriptBody"></div><button class="btn subtle" id="transcriptClose">Close transcript</button></section>
+  <footer><span>Fictional workplace learning experience</span><nav aria-label="Motion study scenes"><a href="/demos/elearning/beyond-the-launch#scene-1">Scene 1 · Launch day</a><a href="/demos/elearning/beyond-the-launch#scene-2">Scene 2 · Back to the routine</a><a href="/demos/elearning/beyond-the-launch#scene-3">Scene 3 · First week</a><a href="/demos/elearning/beyond-the-launch#scene-4">Scene 4 · Ask, then listen</a><a href="/demos/elearning/beyond-the-launch#scene-5">Scene 5 · Where judgment matters</a><a href="/demos/elearning/beyond-the-launch#scene-6">Scene 6 · Putting it into practice</a><a href="/demos/elearning/beyond-the-launch#scene-7">Scene 7 · Measuring what changed</a><a href="/demos/elearning/beyond-the-launch#scene-8" aria-current="page">Scene 8 · Daniel’s reflection</a><a href="/demos/elearning/beyond-the-launch#scene-9">9 · Assessment</a><a href="/demos/elearning/beyond-the-launch#scene-10">10 · Your reflection</a></nav></footer>
+  <div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+</main>
+</template>
+<template id="scene-9-template">
+<main class="experience assessment-experience" aria-label="Beyond the Launch, Section 9" data-assessment-state="question">
+<header class="masthead">
+ <div class="identity"><span class="brandmark" aria-label="Apprendii">A</span><div><span class="brand">APPRENDII</span><h1>Beyond the Launch</h1><span class="subtitle">Leading the human side of AI adoption</span></div></div>
+ <select class="scene-picker" aria-label="Choose scene"><option value="1">1 · Launch day</option><option value="2">2 · Routine</option><option value="3">3 · First week</option><option value="4">4 · Ask, then listen</option><option value="5">5 · Team huddle</option><option value="6">6 · In practice</option><option value="7">7 · Measuring change</option><option value="8">8 · Reflection</option><option value="9">9 · Apply the story</option><option value="10">10 · Your reflection</option></select>
+</header>
+<section class="assessment-screen" aria-label="Leadership practice assessment">
+ <div class="assessment-art">
+  <img class="assessment-art-bg" src="art/office.webp" alt="" draggable="false">
+  <img class="assessment-art-daniel" src="art/review/daniel-review.webp" alt="" draggable="false">
+  <div class="assessment-art-shade"></div>
+  <div class="assessment-art-content"><div class="gold-line"></div><h2>From Daniel’s Experience to Yours</h2><p>Think back to how Daniel moved from launching the tool to involving his team in a better way of working.</p></div>
+ </div>
+ <div class="assessment-panel">
+  <form id="assessmentForm">
+   <p class="assessment-step-label">Leadership practices</p>
+   <h2 id="assessmentQuestion" tabindex="-1">What did Daniel do differently?</h2>
+   <p class="assessment-instruction" id="assessmentInstruction">Select all the practices Daniel used to support meaningful AI adoption.</p>
+   <div class="assessment-choices" id="assessmentChoices" role="group" aria-labelledby="assessmentQuestion" aria-describedby="assessmentInstruction"></div>
+   <div class="assessment-actions"><span id="assessmentCount" class="assessment-count" aria-live="polite">No selections yet</span><button type="submit" class="assessment-action" id="assessmentCheck" disabled>Check selections</button></div>
+  </form>
+  <section id="assessmentFeedback" hidden aria-label="Assessment feedback">
+   <p class="assessment-step-label">Your feedback</p>
+   <h2 id="assessmentFeedbackHeading" tabindex="-1"></h2>
+   <p class="assessment-instruction" id="assessmentFeedbackSummary"></p>
+   <div id="assessmentFeedbackGrid" class="assessment-feedback-grid"></div>
+   <p class="assessment-takeaway">Successful adoption depends on listening, co-designing the workflow, testing it in real work and learning from the evidence.</p>
+   <div class="assessment-actions assessment-feedback-actions"><a class="assessment-review-link" href="/demos/elearning/beyond-the-launch#scene-8">Review Daniel’s reflection</a><button type="button" class="assessment-action" id="assessmentRetry">Try again</button><a class="reflection-next-link" href="/demos/elearning/beyond-the-launch#scene-10">Continue to your reflection</a></div>
+  </section>
+  <div class="sr-only" id="assessmentLive" aria-live="polite" aria-atomic="true"></div>
+ </div>
+</section>
+<footer><span>Fictional workplace learning experience</span><nav aria-label="Motion study scenes"><a href="/demos/elearning/beyond-the-launch#scene-1">Scene 1 · Launch day</a><a href="/demos/elearning/beyond-the-launch#scene-2">Scene 2 · Back to the routine</a><a href="/demos/elearning/beyond-the-launch#scene-3">Scene 3 · First week</a><a href="/demos/elearning/beyond-the-launch#scene-4">Scene 4 · Ask, then listen</a><a href="/demos/elearning/beyond-the-launch#scene-5">Scene 5 · Where judgment matters</a><a href="/demos/elearning/beyond-the-launch#scene-6">Scene 6 · Putting it into practice</a><a href="/demos/elearning/beyond-the-launch#scene-7">Scene 7 · Measuring what changed</a><a href="/demos/elearning/beyond-the-launch#scene-8">Scene 8 · Daniel’s reflection</a><a href="/demos/elearning/beyond-the-launch#scene-9" aria-current="page">9 · Assessment</a><a href="/demos/elearning/beyond-the-launch#scene-10">10 · Your reflection</a></nav></footer>
+</main>
+</template>
+<template id="scene-10-template">
+<main class="experience reflection-experience" aria-label="Beyond the Launch, Section 10" data-reflection-state="form">
+<header class="masthead">
+ <div class="identity"><span class="brandmark" aria-label="Apprendii">A</span><div><span class="brand">APPRENDII</span><h1>Beyond the Launch</h1><span class="subtitle">Leading the human side of AI adoption</span></div></div>
+ <select class="scene-picker" aria-label="Choose scene"><option value="1">1 · Launch day</option><option value="2">2 · Routine</option><option value="3">3 · First week</option><option value="4">4 · Ask, then listen</option><option value="5">5 · Team huddle</option><option value="6">6 · In practice</option><option value="7">7 · Measuring change</option><option value="8">8 · Reflection</option><option value="9">9 · Apply the story</option><option value="10">10 · Your reflection</option></select>
+</header>
+<section class="reflection-screen" aria-label="Your leadership reflection">
+ <div class="reflection-art">
+  <div class="reflection-art-frame"><img class="reflection-art-room" src="art/team/room.webp" alt="" draggable="false"><img class="reflection-art-people" src="art/team/group.webp" alt="" draggable="false"><div class="reflection-art-fade"></div></div>
+  <div class="reflection-art-copy"><div class="gold-line"></div><h2>Your Leadership Reflection</h2><p>Daniel’s experience is complete. Now think about how you can involve your own team in shaping the way AI fits into their work.</p></div>
+ </div>
+ <div class="reflection-panel">
+  <form id="reflectionForm" autocomplete="off">
+   <h2 id="reflectionQuestion" tabindex="-1">Make it practical.</h2>
+   <p class="reflection-intro">Think of one real opportunity for your team. A short sentence for each is enough. Use a fictional example if preferred.</p>
+   <div class="reflection-fields">
+    <div class="reflection-field"><div class="reflection-field-label-row"><label class="reflection-field-label" for="reflectionChallenge">What AI adoption challenge is your team facing?</label><span class="reflection-character-count" id="reflectionChallengeCount">0 / 180</span></div><textarea id="reflectionChallenge" maxlength="180" required placeholder="Example: People are unsure when to trust AI guidance."></textarea></div>
+    <div class="reflection-field"><div class="reflection-field-label-row"><label class="reflection-field-label" for="reflectionAction">What will you do differently as a leader?</label><span class="reflection-character-count" id="reflectionActionCount">0 / 220</span></div><textarea id="reflectionAction" maxlength="220" required placeholder="Example: Ask the team to identify where verification is needed."></textarea></div>
+    <div class="reflection-field"><div class="reflection-field-label-row"><label class="reflection-field-label" for="reflectionEvidence">What evidence will tell you whether it helped?</label><span class="reflection-character-count" id="reflectionEvidenceCount">0 / 180</span></div><textarea id="reflectionEvidence" maxlength="180" required placeholder="Example: Review a few work samples and ask the team for feedback."></textarea></div>
+    <div class="reflection-field"><label class="reflection-field-label" for="reflectionTiming">When will you check in?</label><select id="reflectionTiming" required><option value="" selected disabled>Choose a timeframe</option><option>Within a week</option><option>Within two weeks</option><option>Within a month</option></select></div>
+   </div>
+   <div class="reflection-footer-actions"><p class="reflection-privacy">Private to this page. Avoid names or confidential details. Your entries are not sent or saved.</p><button class="reflection-button" type="submit" id="reflectionCreate" disabled>Create my commitment</button></div>
+  </form>
+  <section id="reflectionResult" aria-label="Your leadership commitment" hidden>
+   <h2 id="reflectionResultHeading" tabindex="-1">Your leadership commitment</h2>
+   <p class="reflection-intro">Take this small next step back to your team. You can edit or download a PDF for yourself.</p>
+   <dl class="reflection-plan">
+    <div class="reflection-plan-item"><dt>My team’s challenge</dt><dd id="planChallenge"></dd></div>
+    <div class="reflection-plan-item"><dt>My first action</dt><dd id="planAction"></dd></div>
+    <div class="reflection-plan-item"><dt>What I will look for</dt><dd id="planEvidence"></dd></div>
+    <div class="reflection-plan-item"><dt>When I will check in</dt><dd id="planTiming"></dd></div>
+   </dl>
+   <p class="reflection-takeaway">Introducing a new AI tool is also an adoption challenge.</p>
+   <div class="reflection-result-actions"><button class="reflection-secondary" type="button" id="reflectionEdit">Edit my plan</button><button class="reflection-button" type="button" id="reflectionDownload">Download PDF</button><a class="assessment-review-link" href="/demos/elearning/beyond-the-launch#scene-1">Revisit the story</a></div>
+   <p class="reflection-download-status" id="reflectionDownloadStatus" role="status"></p>
+  </section>
+  <div class="sr-only" id="reflectionStatus" role="status"></div>
+ </div>
+</section>
+<footer><span>Fictional workplace learning experience</span><nav aria-label="Motion study scenes"><a href="/demos/elearning/beyond-the-launch#scene-1">Scene 1 · Launch day</a><a href="/demos/elearning/beyond-the-launch#scene-2">Scene 2 · Back to the routine</a><a href="/demos/elearning/beyond-the-launch#scene-3">Scene 3 · First week</a><a href="/demos/elearning/beyond-the-launch#scene-4">Scene 4 · Ask, then listen</a><a href="/demos/elearning/beyond-the-launch#scene-5">Scene 5 · Where judgment matters</a><a href="/demos/elearning/beyond-the-launch#scene-6">Scene 6 · Putting it into practice</a><a href="/demos/elearning/beyond-the-launch#scene-7">Scene 7 · Measuring what changed</a><a href="/demos/elearning/beyond-the-launch#scene-8">Scene 8 · Daniel’s reflection</a><a href="/demos/elearning/beyond-the-launch#scene-9">9 · Assessment</a><a href="/demos/elearning/beyond-the-launch#scene-10" aria-current="page">10 · Your reflection</a></nav></footer>
+</main>
+</template>
+<noscript>This motion study requires JavaScript.</noscript>
+<script defer src="scene-1-factory.js?v=20"></script>
+<script defer src="scene-8-no-lamp-factory.js?v=20"></script>
+<script defer src="scene-2-factory.js?v=20"></script>
+<script defer src="scene-3-factory.js?v=20"></script>
+<script defer src="scene-4-factory.js?v=20"></script>
+<script defer src="scene-5-factory.js?v=20"></script>
+<script defer src="scene-6-factory.js?v=20"></script>
+<script defer src="scene-7-factory.js?v=20"></script>
+<script defer src="scene-9-factory.js?v=17"></script>
+<script defer src="scene-10-factory.js?v=19"></script>
+<script defer src="scene-switch.js?v=20"></script>
+</body></html>

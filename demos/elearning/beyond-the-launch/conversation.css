@@ -1,0 +1,38 @@
+/* Scene 4: one anchored, eye-level two-shot, two separate comic camera frames,
+   then the established flashback artwork used as a real example. */
+.conversation-screen{background:#183142}
+.conversation-stage{position:relative;flex:1;min-height:0;overflow:hidden;isolation:isolate;background:#263b49}
+.conversation-wide{position:absolute;inset:0;overflow:hidden;isolation:isolate}
+.conversation-office{position:absolute;inset:-5%;width:110%;height:110%;object-fit:cover;will-change:transform}
+.conversation-people{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;transform-origin:50% 82%;filter:drop-shadow(0 5px 10px #13253645);will-change:transform,opacity}
+.conversation-shade{position:absolute;inset:0;background:linear-gradient(180deg,#101c2c36,transparent 25%,transparent 80%,#111d2b35);pointer-events:none}
+.conversation-stage .location{z-index:7}
+.conversation-intro{left:5%;top:18%;max-width:73%;z-index:8}
+.conversation-intro h2{font-size:clamp(31px,5.1vw,72px)}
+.conversation-split{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#e9d4ab;z-index:3;will-change:opacity,transform;overflow:hidden}
+.conversation-panel{position:relative;container-type:size;isolation:isolate;overflow:hidden;background:#263b49;box-shadow:inset 0 0 12px #0b182555}
+.conversation-panel .panel-bg{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;filter:brightness(.88);will-change:transform}
+.conversation-panel .panel-people{position:absolute;top:-1%;height:130%;width:auto;max-width:none;object-fit:contain;transform-origin:center top;will-change:transform;filter:drop-shadow(0 4px 8px #15243455)}
+.panel-daniel .panel-people{left:calc(50% - 47cqh)}
+.panel-maya .panel-people{left:calc(50% - 136cqh)}
+.conversation-panel .panel-vignette{position:absolute;inset:0;background:linear-gradient(180deg,#0b1b2c20 0%,transparent 22%,transparent 65%,#0e1a2b50 100%);pointer-events:none}
+.conversation-panel:after{content:"";position:absolute;inset:0;border:3px solid transparent;pointer-events:none}
+.conversation-panel.active:after{border-color:#eec180}
+.conversation-memory{position:absolute;inset:0;z-index:4;overflow:hidden;background:#233644;will-change:opacity,transform}
+.conversation-memory img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;will-change:transform;transform-origin:50% 0%}
+.conversation-memory:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 34px #131f3050;pointer-events:none}
+.conversation-caption{min-height:88px}
+.conversation-caption .caption-by{display:flex;align-items:center;gap:8px}
+.conversation-caption .caption-by:before{content:"";width:6px;height:6px;border-radius:50%;background:#eec180;display:inline-block}
+.conversation-caption[data-person="MAYA"] .caption-by{color:#eaa879}.conversation-caption[data-person="MAYA"] .caption-by:before{background:#eaa879}
+.conversation-caption p{max-width:1120px}
+@media(max-width:760px) and (orientation:portrait){
+ .conversation-screen{aspect-ratio:auto;max-height:none;min-height:0;display:flex;flex-direction:column}
+ .conversation-stage{position:relative;aspect-ratio:4/3;min-height:240px;flex:auto}
+ .conversation-people{width:96%;left:2%;right:auto;height:100%;bottom:0;top:auto;object-fit:contain;object-position:center bottom}
+ .conversation-stage .location{font-size:9px;max-width:93%}
+ .conversation-intro{top:18%;left:5%;max-width:86%}.conversation-intro h2{font-size:clamp(26px,7.2vw,40px)}
+ .conversation-caption{min-height:100px}.conversation-caption p{font-size:16px}
+ .conversation-split{gap:3px}
+ .conversation-memory img{object-position:54% top}
+}

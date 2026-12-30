@@ -1,0 +1,186 @@
+/* Version 1.1.2: responsive stage fitting; all content remains in the normal
+   document flow on portrait, mobile, short keyboard and enlarged-text views. */
+*{min-width:0}
+[tabindex="0"]:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.history-scroll,.feedback-scroll,.narrative-copy,.speech,.quoteblock{overflow-wrap:anywhere}
+.reflection-disclaimer{color:var(--muted);border:1px solid var(--border);background:var(--panel);border-radius:9px;padding:10px 15px;margin-top:12px;font-size:.85rem}
+.reflection-disclaimer summary{cursor:pointer;color:var(--accent);font-weight:640}
+.reflection-disclaimer .reflection-note{margin-top:10px}
+.reflection-extras{min-width:0}
+@media (min-width:50em) and (min-height:31.25em) and (min-aspect-ratio:5/4){
+ html{height:100%;scroll-behavior:auto}
+ body{height:100vh;height:100dvh;min-height:0;display:grid;grid-template-rows:auto 2px minmax(0,1fr) auto}
+ .topbar{width:100%;max-width:1660px;min-height:48px;padding:6px clamp(16px,2.4vw,38px);gap:12px}
+ .brand{font-size:1.06rem;gap:9px}.brand small{font-size:.62rem;margin-top:3px}
+ .brand-mark{width:31px;height:31px}.top-right{gap:8px}
+ .utility{padding:7px 11px;min-height:36px;font-size:.82rem}
+ footer{width:100%;max-width:1660px;padding:5px clamp(16px,2.4vw,38px);font-size:.69rem;line-height:1.35;margin:0 auto}
+ main{width:100%;max-width:1660px;margin:0 auto;min-height:0;padding:10px clamp(16px,2.4vw,38px);display:flex;flex-direction:column;gap:8px}
+ main>section{min-height:0}
+ .chapter-head,.film-sequence .chapter-head{width:100%;max-width:none;min-height:0;flex:none;margin:0;align-items:center;gap:12px}
+ .chapter-head .eyebrow{font-size:.72rem;margin:0 0 3px;line-height:1.2}
+ .chapter-head h2,.film-sequence .chapter-head h2{font-size:clamp(1.75rem,2.5vw,2.65rem);line-height:1.08}
+ .chapter-count{font-size:.82rem}
+ .cta,.secondary{min-height:42px;padding:9px 15px;font-size:.95rem;line-height:1.25}
+ .controls,.film-sequence .controls,.final-actions{width:100%;max-width:none;margin:0;gap:8px;flex-wrap:nowrap}
+ .controls .left{gap:7px;flex-wrap:nowrap}
+ .final-actions{justify-content:flex-end}
+ .scene-note,.film-sequence .scene-note,.transcript{width:100%;max-width:none;margin:0;padding:6px 11px;font-size:.84rem;line-height:1.35;border:1px solid var(--border);border-radius:7px;background:var(--panel)}
+ .scene-note summary,.transcript summary{min-height:26px;display:list-item;line-height:26px}
+ .transcript-drawer[open] .history-scroll,.transcript-drawer[open] ol{max-height:min(22dvh,170px);overflow:auto;overscroll-behavior:contain;padding-right:8px;margin:4px 0 0}
+ .transcript-drawer ol{padding-left:23px}
+ .transcript article{padding:7px 0}
+ /* Orientation: preserve the full image without relying on an over-tall hero. */
+ main:has(>.hero){display:grid;grid-template-rows:minmax(0,1fr) auto}
+ .hero{min-height:0;height:100%;align-items:center}
+ .hero img{object-fit:contain;object-position:right center}
+ .hero:after{background:linear-gradient(90deg,#15161f 0%,#15161ffa 19%,#15161fbb 35%,#15161f14 72%),linear-gradient(0deg,#15161f66,transparent 27%)}
+ .hero-content{padding:clamp(18px,3vw,48px);max-width:min(55%,700px)}
+ .hero h1{font-size:clamp(2.6rem,5vw,5.5rem);line-height:1.02}
+ .hero .lede{font-size:clamp(1rem,1.35vw,1.2rem);margin:14px 0;line-height:1.45}
+ .hero .eyebrow{margin-bottom:8px}
+ .tagrow{margin:0 0 13px;gap:5px}
+ .tag{padding:4px 8px;font-size:.74rem}
+ .hero .note{margin-top:8px;font-size:.82rem;line-height:1.35}
+ .orientation{margin:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .orient-card{padding:10px 12px;gap:8px;align-items:flex-start}
+ .orient-card h3{font-size:.95rem;margin:0 0 3px}
+ .orient-card p{font-size:.85rem;line-height:1.35}.orient-card b{font-size:1.4rem}
+ /* Cinematic stage: horizontal artwork and integrated caption/timeline.
+    16:9 artwork is contained; uniform camera transforms only. */
+ .film-sequence{flex:1;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:8px}
+ .cinematic-v11{min-height:0;min-width:0;height:100%;width:100%;max-width:none;margin:0;display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+ .cinematic-v11 .cine-stage{width:100%;height:100%;max-height:none;min-height:0;aspect-ratio:auto;align-self:center}
+ .cinematic-v11 .cine-image{object-fit:contain}
+ .cinematic-v11 .scene-panel{height:100%;min-height:0;padding:clamp(12px,1.5vw,24px);border-top:0;border-left:1px solid var(--border);display:grid;grid-template-rows:minmax(0,1fr) auto;gap:16px}
+ .cinematic-v11 .scene-panel[data-kind=thought],.cinematic-v11 [data-kind=dialogue]{border-left-width:4px}
+ .narrative-copy{min-height:0;overflow:auto;align-self:center;max-height:100%;padding:2px;overscroll-behavior:contain}
+ .cinematic-v11 .scene-panel .narration{font-size:clamp(1.08rem,1.6vw,1.36rem);min-height:0;line-height:1.5;max-width:none}
+ .cinematic-v11 [data-kind=thought] .narration,.cinematic-v11 [data-kind=dialogue] .narration{font-size:clamp(1.18rem,1.8vw,1.6rem);line-height:1.45}
+ .cinematic-v11 .speaker{font-size:.76rem;margin-bottom:12px}
+ .film-location{font-size:.72rem;top:12px;left:12px;padding:5px 8px}
+ .film-shotlabel{font-size:.82rem;bottom:12px;left:12px}
+ /* Conversation: essential response or continue control has its own fixed row;
+    variable-length dialogue and response quote may scroll independently. */
+ .dialogue-scene{flex:1;min-height:0;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:8px}
+ .step-line{margin:0;gap:12px;min-height:18px}
+ .conversation-grid{min-height:0;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-items:stretch;gap:12px}
+ .conversation-visual{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;gap:7px}
+ .conversation-frame{width:100%;height:100%;min-height:0;aspect-ratio:auto}
+ .conversation-frame .cine-stage{width:100%;height:100%;aspect-ratio:auto}
+ .conversation-visual .note{margin:0;font-size:.85rem;line-height:1.35}
+ .convo-card{min-height:0;height:100%;padding:clamp(12px,1.6vw,24px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:9px}
+ .is-answered .convo-card{grid-template-rows:auto minmax(0,1.5fr) minmax(0,.75fr) auto}
+ .convo-card .speech,.quoteblock{min-height:0;overflow:auto;overscroll-behavior:contain;padding-right:5px;align-self:stretch}
+ .convo-card .speech{font-size:clamp(1.08rem,1.6vw,1.36rem);line-height:1.44}
+ .quoteblock{font-size:.94rem;line-height:1.45}
+ .dialogue-head .speaker{font-size:.79rem}.sim-label{font-size:.73rem}
+ #replyform{min-height:0;display:flex;flex-direction:column;gap:4px}
+ #replyform .eyebrow{font-size:.73rem;line-height:1.25;margin:0!important}
+ .question{margin:0 0 3px;font-size:1rem;line-height:1.35}
+ .field{height:clamp(76px,13dvh,117px);min-height:70px;max-height:117px;resize:none;padding:9px 11px;font-size:1rem;line-height:1.4}
+ .fieldmeta{margin:0 0 4px;font-size:.78rem;line-height:1.25}
+ .error{margin:0;font-size:.82rem;line-height:1.3}
+ #send,.response-btns .cta{align-self:flex-start;min-height:42px}
+ .response-btns{margin:0}
+ /* Adaptive consequence: large complete image and text, pinned action. */
+ .outcome-scene{flex:1;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:9px}
+ .outcome-scene .outcome-card{height:100%;min-height:0;padding:clamp(14px,2vw,28px);gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);grid-template-rows:minmax(0,1fr)}
+ .outcome-scene .outcome-card>div{max-height:100%;overflow:auto;overscroll-behavior:contain}
+ .outcome-scene .outcome-card img{width:100%;height:100%;min-height:0;object-fit:contain;aspect-ratio:auto;order:initial}
+ .outcome-card h2{font-size:clamp(1.65rem,2.5vw,2.6rem);line-height:1.12}
+ .outcome-card .eyebrow{margin:0 0 8px}
+ .outcome-card p{font-size:1rem;line-height:1.5;margin-top:8px}
+ /* Reflection: all primary outcome and both coaching panels visible with
+    independent accessible scrolling for extensive details. */
+ .reflection-scene{min-height:0;flex:1;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:8px}
+ .reflection-content{min-height:0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.8fr);grid-template-rows:minmax(0,1fr);gap:12px}
+ .reflection-content .outcome-card{min-height:0;height:100%;padding:14px;display:flex;flex-direction:column;align-items:stretch;gap:12px;overflow:auto;overscroll-behavior:contain}
+ .reflection-content .outcome-card img{order:-1;width:100%;height:auto;max-height:40%;flex:0 0 auto;aspect-ratio:16/9;object-fit:contain}
+ .reflection-content .outcome-card h2{font-size:clamp(1.55rem,2.1vw,2.2rem)}
+ .reflection-content .outcome-card p{font-size:.95rem;line-height:1.48}
+ .reflection-content .debrief{height:100%;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:10px;margin:0}
+ .debrief-card{padding:14px;min-height:0;height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px}
+ .debrief-card h3{font-size:clamp(1.3rem,1.6vw,1.65rem);margin:0;line-height:1.2}
+ .feedback-scroll{min-height:0;overflow:auto;overscroll-behavior:contain;padding-right:5px}
+ .feedback-item{padding:9px 0}.feedback-item strong{font-size:.93rem;line-height:1.35}.feedback-item p{font-size:.91rem;line-height:1.42}
+ .reflection-extras{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:8px;align-items:start}
+ .reflection-disclaimer{margin:0;padding:6px 11px;line-height:26px}
+ .reflection-disclaimer summary{min-height:26px;line-height:1.4;display:list-item;padding:3px 0}
+ .reflection-disclaimer[open] .reflection-note{max-height:min(20dvh,135px);overflow:auto;margin:4px 0 0;line-height:1.4}
+}
+@media (min-width:50em) and (min-height:31.25em) and (min-aspect-ratio:5/4) and (max-height:42em){
+ main{padding-top:7px;padding-bottom:7px;gap:6px}
+ .topbar{min-height:44px;padding-top:4px;padding-bottom:4px}
+ footer{padding-top:4px;padding-bottom:4px}
+ .chapter-head h2,.film-sequence .chapter-head h2{font-size:clamp(1.55rem,2.5vw,2rem)}
+ .film-sequence,.dialogue-scene,.outcome-scene,.reflection-scene{gap:6px}
+ .cta,.secondary{padding:8px 11px;min-height:40px;font-size:.9rem}
+ .hero h1{font-size:clamp(2.4rem,4.4vw,4.1rem)}
+ .hero-content{padding:16px 23px;max-width:58%}
+ .hero .lede{margin:8px 0;font-size:1rem;line-height:1.35}
+ .hero .eyebrow{margin-bottom:5px}
+ .tagrow{margin-bottom:8px}
+ .hero .note{margin-top:6px;font-size:.78rem}
+ .orient-card{padding:7px 9px}.orient-card p{font-size:.82rem}
+ .cinematic-v11 .scene-panel{padding:12px;gap:9px}
+ .convo-card{padding:10px;gap:6px}
+ .convo-card .speech{font-size:1.07rem;line-height:1.34}
+ .field{height:72px;min-height:64px;padding:7px 9px}
+ #replyform{gap:3px}.question{font-size:.95rem;line-height:1.3}
+ .fieldmeta{font-size:.74rem;margin-bottom:2px}
+ #send,.response-btns .cta{min-height:40px}
+ .reflection-content,.reflection-content .debrief{gap:7px}
+ .debrief-card,.reflection-content .outcome-card{padding:10px;gap:5px}
+ .reflection-content .outcome-card img{max-height:32%}
+ .reflection-content .outcome-card h2{font-size:1.5rem}
+ .reflection-content .outcome-card p{font-size:.92rem;line-height:1.4}
+ .feedback-item{padding:6px 0}
+}
+/* Natural document scrolling for portrait, mobile and keyboard-height screens. */
+@media not all and (min-width:50em) and (min-height:31.25em) and (min-aspect-ratio:5/4){
+ .reflection-content{display:block}
+ .reflection-disclaimer .reflection-note{margin-top:8px}
+}
+
+/* Supplementary history unfolds over the artwork instead of compressing
+   the active dialogue, response form or timeline. The close control remains
+   at its original location, and all content can be keyboard-scrolled. */
+.chapter-meta{display:flex;align-items:center;gap:14px}.chapter-context{display:none}
+@media (min-width:50em) and (min-height:31.25em) and (min-aspect-ratio:5/4){
+ .chapter-context{display:block;color:var(--muted);font-size:.82rem;text-align:right}
+ .film-sequence .film-location{display:none}
+ .transcript-drawer,.reflection-disclaimer{position:relative;z-index:6}
+ .transcript-drawer[open] .history-scroll,.transcript-drawer[open] ol{
+   position:absolute;bottom:calc(100% + 7px);left:0;width:min(49vw,680px);max-height:min(36dvh,260px);
+   overflow:auto;margin:0;padding:12px;background:#24232f;border:1px solid var(--border);
+   border-radius:8px;box-shadow:0 8px 24px #0009
+ }
+ .transcript-drawer[open] ol{padding-left:30px;bottom:calc(100% + 53px)}
+ .reflection-disclaimer[open] .reflection-note{position:absolute;bottom:calc(100% + 7px);right:0;width:min(44vw,560px);max-height:min(36dvh,260px);overflow:auto;background:#24232f;border:1px solid var(--border);border-radius:8px;padding:12px;margin:0;box-shadow:0 8px 24px #0009}
+ .convo-card{grid-template-rows:auto minmax(54px,max-content) auto;align-content:start}
+ .is-answered .convo-card{grid-template-rows:auto minmax(54px,max-content) minmax(45px,max-content) auto}
+}
+@media (min-width:50em) and (max-width:65.625em) and (min-height:31.25em) and (min-aspect-ratio:5/4){
+ .cinematic-v11{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+ .cinematic-v11 [data-kind=thought] .narration,.cinematic-v11 [data-kind=dialogue] .narration{line-height:1.34}
+ .cinematic-v11 .scene-panel .narration{line-height:1.4}
+ .convo-card{grid-template-rows:auto minmax(48px,max-content) auto}
+ .is-answered .convo-card{grid-template-rows:auto minmax(48px,max-content) minmax(38px,max-content) auto}
+}
+@media (min-width:50em) and (min-height:31.25em) and (min-aspect-ratio:5/4){
+ .is-entry .convo-card{grid-template-rows:auto minmax(0,1fr) auto;align-content:stretch}
+ .is-entry .convo-card .speech{align-self:start;max-height:100%}
+}
+@media (min-width:50em) and (min-height:31.25em) and (min-aspect-ratio:5/4) and (max-height:35em){
+ .conversation-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+}
+@media (min-width:50em) and (min-height:31.25em) and (min-aspect-ratio:5/4) and (max-height:35em){
+ #replyform{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}
+ #replyform>.eyebrow,#replyform>.question,#replyform>.field,#replyform>.error{grid-column:1/-1}
+ #replyform>.error:empty{display:none}
+ #replyform .fieldmeta{grid-column:1;display:flex;flex-direction:column;justify-content:center;gap:2px;margin:0;align-items:flex-start}
+ #replyform #send{grid-column:2;grid-row:4;align-self:center;justify-self:end}
+ #replyform>.error:not(:empty){grid-row:5}
+ .field{height:64px;min-height:60px}
+}
