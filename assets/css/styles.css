@@ -43,3 +43,6 @@ footer{background:var(--deep);color:#d8e2dc;padding:24px 0;font-size:.78rem;lett
   .hero h1{font-size:clamp(2.65rem,10.5vw,3.65rem)}
   .detail-hero h1,.article-hero h1{font-size:clamp(2.45rem,9.5vw,3.25rem)}
 }
+/* Explore Our Work adds one navigation destination; keep existing menus accessible. */
+@media(min-width:1061px){.nav-links{gap:clamp(14px,2vw,27px)}}
+@media(min-width:901px) and (max-width:1060px){.nav-enhanced .menu-toggle{display:block}.nav-enhanced .nav-links{display:none;position:absolute;left:20px;right:20px;top:70px;flex-direction:column;align-items:flex-start;gap:4px;padding:18px;background:#0b3328;border:1px solid rgba(255,255,255,.1);border-radius:14px}.nav-enhanced .nav-links.open{display:flex}.nav:not(.nav-enhanced){height:auto;min-height:80px;flex-wrap:wrap;padding:12px 0}.nav:not(.nav-enhanced) .nav-links{flex-basis:100%;flex-wrap:wrap;gap:0 18px}}
